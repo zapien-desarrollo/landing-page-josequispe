@@ -1,6 +1,6 @@
 # Marca Zapien (fuente: manual de marca en claude.ai, artifact "Zapien")
 nombre=Zapien
-redes=@zapiens.digital
+redes=@zapien.digital
 brand_ink=#14161A
 brand_paper=#F7F5F0
 brand_gold=#C9A24A
