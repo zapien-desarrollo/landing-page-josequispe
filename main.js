@@ -3,6 +3,15 @@
 
   const WHATSAPP = '5491164112313';
 
+  /* ---------- Píxel de Meta: evento Contact al ir a WhatsApp ---------- */
+  const trackContact = () => {
+    if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+  };
+  // Menú, hero, botón flotante y cualquier otro enlace a wa.me
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href*="wa.me/"]')) trackContact();
+  });
+
   /* ---------- Año en el footer ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -102,6 +111,7 @@
       if (data.servicio) lineas.push(`Me interesa: ${data.servicio}.`);
       if (data.mensaje) lineas.push('', data.mensaje);
 
+      trackContact();
       const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`;
       window.open(url, '_blank', 'noopener');
     });
