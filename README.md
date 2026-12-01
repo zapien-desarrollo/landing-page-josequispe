@@ -1,6 +1,6 @@
-# Landing page · Jose Quispe
+# Landing page · Zapien
 
-Landing page de servicios de desarrollo de software para negocios
+Landing page de Zapien, estudio de desarrollo para negocios
 (páginas web, tiendas online, automatizaciones, CRM y publicidad en Meta Ads).
 
 ## Stack
@@ -18,20 +18,19 @@ npx serve .
 
 ## Branding
 
-Colores y tipografías en `design/branding.txt`. La referencia visual es
-`design/tarjeta-presentacion.jpg`.
-
-> La web comparte paleta y tipografía de títulos con las demos del portfolio
-> (verde `#1f3d36`, dorado `#c79a52`, fondo `#f8f6f2`, títulos en *DM Serif
-> Display*). El cuerpo sigue en *Montserrat*. La serif de la tarjeta
-> (*TT Ricordi Nobili*) se descartó en la web por legibilidad.
+Marca Zapien: negro `#14161A`, blanco hueso `#F7F5F0` y dorado arena `#C9A24A`
+como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
+*Montserrat*, texto en *Inter*, esquinas rectas y sombra dura. Resumen en
+`design/branding.txt`; logos en `images/brand/`. La fuente es el manual de marca
+"Zapien" (design system en claude.ai).
 
 ## Secciones
 
 - [x] Hero
 - [x] Servicios
-- [x] Por qué trabajar conmigo
-- [x] Cómo trabajo
+- [x] Por qué trabajar con nosotros
+- [x] Cómo trabajamos
+- [x] Quién está detrás (con iniciales; falta la foto)
 - [x] Preguntas frecuentes
 - [x] Contacto (formulario que arma el mensaje de WhatsApp)
 - [x] Ejemplos (demos por rubro: inmobiliaria, estudio contable, concesionaria y tienda online en Tiendanube)

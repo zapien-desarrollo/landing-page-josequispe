@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const WHATSAPP = '5492617013574';
+  const WHATSAPP = '5491164112313';
 
   /* ---------- Año en el footer ---------- */
   const year = document.getElementById('year');
@@ -97,7 +97,7 @@
         return;
       }
 
-      const lineas = [`Hola Jose, soy ${data.nombre}${data.negocio ? ` de ${data.negocio}` : ''}.`];
+      const lineas = [`Hola Zapien, soy ${data.nombre}${data.negocio ? ` de ${data.negocio}` : ''}.`];
       if (data.rubro) lineas.push(`Rubro: ${data.rubro}.`);
       if (data.servicio) lineas.push(`Me interesa: ${data.servicio}.`);
       if (data.mensaje) lineas.push('', data.mensaje);
@@ -124,6 +124,7 @@
     const label = document.getElementById('showcase-label');
     let current = 0;
     let timer;
+    let msgTimer;
 
     const show = (i) => {
       current = i;
@@ -135,7 +136,8 @@
       url.textContent = DEMOS[i].url;
       label.textContent = DEMOS[i].label;
       msg.classList.add('is-changing');
-      setTimeout(() => {
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(() => {
         msg.textContent = DEMOS[i].msg;
         msg.classList.remove('is-changing');
       }, 300);

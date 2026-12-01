@@ -1,6 +1,12 @@
-color_fondo=#faf3f3
-color_gris=#716b6b
-color_negro=#000000
-color_blanco=#ffffff
-tipografia=Monserrat
-tipografia_titulo='TT Ricordi Nobili'
+# Marca Zapien (fuente: manual de marca en claude.ai, artifact "Zapien")
+nombre=Zapien
+redes=@zapiens.digital
+brand_ink=#14161A
+brand_paper=#F7F5F0
+brand_gold=#C9A24A
+accent_text=#7A5C14
+ink_muted=#5B5F66
+line=#E2DED5
+tipografia_titulos=Montserrat (700/600)
+tipografia_texto=Inter (400/600)
+logos=images/brand/
