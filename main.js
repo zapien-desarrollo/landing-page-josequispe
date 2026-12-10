@@ -162,10 +162,10 @@
       link: '#ejemplo',
     },
     {
-      label: 'TRAZO',
+      label: 'Coirón',
       url: 'landing-page-tienda-deportiva.vercel.app',
       msgLabel: 'Asistente 24 hs · 23:47',
-      msg: '"¿Tenés la Calza Core en M?" "¡Sí! Quedan 14. Elegí tu talle y pagás acá mismo."',
+      msg: '"¿Qué número llevo para trail?" "Medio más que el tuyo: en las bajadas el pie va para adelante."',
       link: 'https://landing-page-tienda-deportiva.vercel.app',
     },
   ];
