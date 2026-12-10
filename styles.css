@@ -1066,6 +1066,7 @@ p { margin: 0; }
 .founder .eyebrow { margin-bottom: 8px; }
 .founder__name { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
 .founder__text { max-width: 52ch; color: var(--color-gris); margin-bottom: 14px; }
+.founder__text p + p { margin-top: 10px; }
 .founder__link {
   font-weight: 600;
   color: var(--color-tinta);
