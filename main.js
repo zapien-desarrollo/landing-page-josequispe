@@ -393,7 +393,7 @@
 
   /* ---------- Precios según el país ----------
      En Argentina, pesos con cuotas sin interés (cuántas, lo dice data-cuotas-n de cada plan); en el resto, dólares.
-     El país lo da /api/pais (Vercel). Si la persona elige una moneda, se respeta en sus próximas visitas. */
+     El país lo da /api/pais (Vercel), según desde dónde se conecta la visita: no hay forma de cambiarlo a mano. */
   const PRECIOS = {
     USD: { tienda: 450, clientes: 650, ia: 2500, mant: 29, 'mes-clientes': 97, 'mes-ia': 197 },
     ARS: { tienda: 450000, clientes: 650000, ia: 1600000, mant: 29000, 'mes-clientes': 67000, 'mes-ia': 119000 },
@@ -410,20 +410,12 @@
         const n = Number(el.dataset.cuotasN);
         el.textContent = `Hasta ${n} cuotas sin interés de ${pesos(p[el.dataset.cuotas] / n)}`;
       });
-      document.querySelectorAll('[data-moneda-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.monedaBtn === m)));
       document.querySelectorAll('[data-wa-plan]').forEach((a) => {
         const texto = `Hola Zapien, me interesa el plan ${a.dataset.waPlan}${m === 'ARS' ? ' (precio en pesos)' : ''}.`;
         a.href = 'https://wa.me/5491164112313?text=' + encodeURIComponent(texto);
       });
       plansEl.classList.toggle('is-ars', m === 'ARS');
     };
-    document.querySelectorAll('[data-moneda-btn]').forEach((b) => b.addEventListener('click', () => {
-      setMoneda(b.dataset.monedaBtn);
-      try { localStorage.setItem('zapien-moneda', b.dataset.monedaBtn); } catch (e) { /* sin almacenamiento */ }
-    }));
-    let elegida = null;
-    try { elegida = localStorage.getItem('zapien-moneda'); } catch (e) { /* sin almacenamiento */ }
-    if (PRECIOS[elegida]) setMoneda(elegida);
-    else fetch('/api/pais').then((r) => r.json()).then(({ pais }) => { if (pais === 'AR') setMoneda('ARS'); }).catch(() => {});
+    fetch('/api/pais').then((r) => r.json()).then(({ pais }) => { if (pais === 'AR') setMoneda('ARS'); }).catch(() => {});
   }
 })();

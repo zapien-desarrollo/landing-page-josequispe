@@ -678,10 +678,6 @@ p { margin: 0; }
 .plan__cuotas { margin-top: 4px; font-size: 0.85rem; font-weight: 600; color: var(--color-dorado-texto); }
 .plans.is-ars .plan__amount { font-size: 2.15rem; }
 .plans.is-ars .plan__billing { font-size: 0.8rem; letter-spacing: -0.01em; }
-/* Selector de moneda */
-.moneda { display: inline-flex; gap: 4px; margin-top: 22px; padding: 4px; border: 1px solid var(--color-linea, #d9d6cf); background: #fff; }
-.moneda button { padding: 8px 18px; border: 0; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--color-gris); cursor: pointer; }
-.moneda button[aria-pressed="true"] { background: var(--color-tinta); color: #fff; }
 .plan__ideal {
   margin: 18px 0 22px;
   font-size: 0.9rem;
