@@ -182,6 +182,13 @@
       msg: '"Busco uno para la noche" "Te recomiendo Cuero de Ñandubay: tabaco, cedro y cuero. Probalo primero en decant de 5 ml."',
       link: 'https://landing-page-perfumeria.vercel.app',
     },
+    {
+      label: 'Batista',
+      url: 'landing-page-ropa.vercel.app',
+      msgLabel: 'Asistente 24 hs · 21:47',
+      msg: '"Mido 94 de busto, ¿qué talle soy?" "Sos talle M. Si tu cadera es más grande, fijate con el buscador de talle."',
+      link: 'https://landing-page-ropa.vercel.app',
+    },
   ];
   const showcase = document.querySelector('.showcase');
   if (showcase) {
