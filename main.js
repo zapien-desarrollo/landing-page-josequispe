@@ -159,6 +159,14 @@
       url: 'adventure35.mitiendanube.com',
       msgLabel: 'Nueva venta · 02:14',
       msg: 'Campera Cordón, talle M. Pagada y con envío elegido. Vos estabas durmiendo.',
+      link: '#ejemplo',
+    },
+    {
+      label: 'TRAZO',
+      url: 'landing-page-tienda-deportiva.vercel.app',
+      msgLabel: 'Asistente 24 hs · 23:47',
+      msg: '"¿Tenés la Calza Core en M?" "¡Sí! Quedan 14. Elegí tu talle y pagás acá mismo."',
+      link: 'https://landing-page-tienda-deportiva.vercel.app',
     },
   ];
   const showcase = document.querySelector('.showcase');
@@ -170,6 +178,7 @@
     const msg = document.getElementById('showcase-msg');
     const msgLabel = document.getElementById('showcase-msg-label');
     const label = document.getElementById('showcase-label');
+    const link = document.getElementById('showcase-link');
     let current = 0;
     let timer;
     let msgTimer;
@@ -183,6 +192,12 @@
       });
       url.textContent = DEMOS[i].url;
       label.textContent = DEMOS[i].label;
+      // CUMBRE baja a la sección de ejemplo; las demás demos abren su sitio en otra pestaña
+      link.href = DEMOS[i].link;
+      const externo = DEMOS[i].link.startsWith('http');
+      link.target = externo ? '_blank' : '';
+      link.rel = externo ? 'noopener' : '';
+      link.textContent = externo ? 'Ver demo' : 'Ver ejemplo';
       msg.classList.add('is-changing');
       clearTimeout(msgTimer);
       msgTimer = setTimeout(() => {
