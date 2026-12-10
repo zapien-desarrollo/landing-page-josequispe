@@ -390,4 +390,40 @@
     window.addEventListener('resize', render);
     render();
   }
+
+  /* ---------- Precios según el país ----------
+     En Argentina, pesos con 3 cuotas sin interés; en el resto, dólares.
+     El país lo da /api/pais (Vercel). Si la persona elige una moneda, se respeta en sus próximas visitas. */
+  const PRECIOS = {
+    USD: { tienda: 450, clientes: 650, ia: 2500, mant: 29, 'mes-clientes': 97, 'mes-ia': 197 },
+    ARS: { tienda: 450000, clientes: 650000, ia: 1600000, mant: 29000, 'mes-clientes': 67000, 'mes-ia': 119000 },
+  };
+  const CUOTAS = 3;
+  const plansEl = document.querySelector('.plans');
+  if (plansEl) {
+    const pesos = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+    const setMoneda = (m) => {
+      const p = PRECIOS[m];
+      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = pesos(p[el.dataset.precio]); });
+      document.querySelectorAll('[data-moneda]').forEach((el) => { el.textContent = m; });
+      document.querySelectorAll('[data-cuotas]').forEach((el) => {
+        el.hidden = m !== 'ARS';
+        el.textContent = `o ${CUOTAS} cuotas sin interés de ${pesos(p[el.dataset.cuotas] / CUOTAS)}`;
+      });
+      document.querySelectorAll('[data-moneda-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.monedaBtn === m)));
+      document.querySelectorAll('[data-wa-plan]').forEach((a) => {
+        const texto = `Hola Zapien, me interesa el plan ${a.dataset.waPlan}${m === 'ARS' ? ' (precio en pesos)' : ''}.`;
+        a.href = 'https://wa.me/5491164112313?text=' + encodeURIComponent(texto);
+      });
+      plansEl.classList.toggle('is-ars', m === 'ARS');
+    };
+    document.querySelectorAll('[data-moneda-btn]').forEach((b) => b.addEventListener('click', () => {
+      setMoneda(b.dataset.monedaBtn);
+      try { localStorage.setItem('zapien-moneda', b.dataset.monedaBtn); } catch (e) { /* sin almacenamiento */ }
+    }));
+    let elegida = null;
+    try { elegida = localStorage.getItem('zapien-moneda'); } catch (e) { /* sin almacenamiento */ }
+    if (PRECIOS[elegida]) setMoneda(elegida);
+    else fetch('/api/pais').then((r) => r.json()).then(({ pais }) => { if (pais === 'AR') setMoneda('ARS'); }).catch(() => {});
+  }
 })();

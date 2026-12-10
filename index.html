@@ -293,6 +293,10 @@
           <p class="section__lead">
             Tres niveles, para crear tu tienda desde cero o rediseñar la que ya tenés.
           </p>
+          <div class="moneda" role="group" aria-label="Ver precios en">
+            <button type="button" data-moneda-btn="ARS" aria-pressed="false">Pesos</button>
+            <button type="button" data-moneda-btn="USD" aria-pressed="true">Dólares</button>
+          </div>
         </header>
 
         <div class="plans">
@@ -300,10 +304,11 @@
           <article class="plan reveal">
             <p class="plan__name">Tienda</p>
             <h3 class="plan__tagline">Para empezar a vender sola</h3>
-            <p class="plan__price"><span class="plan__amount">$450</span> <span class="plan__currency">USD</span></p>
+            <p class="plan__price"><span class="plan__amount" data-precio="tienda">$450</span> <span class="plan__currency" data-moneda>USD</span></p>
             <p class="plan__billing">Pago único</p>
+            <p class="plan__cuotas" data-cuotas="tienda" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> querés empezar a vender por internet o mejorar el diseño de tu tienda actual.</p>
-            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda." target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda." data-wa-plan="Tienda" target="_blank" rel="noopener">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
@@ -313,7 +318,7 @@
                 <li><b>Control de stock simple:</b> se descuenta solo con cada venta</li>
                 <li>30 días de soporte después de la entrega</li>
               </ul>
-              <p class="plan__foot">Mantenimiento opcional: <b>$29 USD/mes</b> si querés que te cambiemos fotos, precios y banners. Sin él, tu tienda sigue siendo tuya y sigue funcionando.</p>
+              <p class="plan__foot">Mantenimiento opcional: <b><span data-precio="mant">$29</span> <span data-moneda>USD</span>/mes</b> si querés que te cambiemos fotos, precios y banners. Sin él, tu tienda sigue siendo tuya y sigue funcionando.</p>
             </details>
           </article>
 
@@ -322,10 +327,11 @@
             <p class="plan__badge">El más pedido</p>
             <p class="plan__name">Tienda + Clientes</p>
             <h3 class="plan__tagline">Para atraer más clientes</h3>
-            <p class="plan__price"><span class="plan__amount">$650</span> <span class="plan__currency">USD</span></p>
-            <p class="plan__billing">+ $97 USD/mes · Plan de Tienda Activa</p>
+            <p class="plan__price"><span class="plan__amount" data-precio="clientes">$650</span> <span class="plan__currency" data-moneda>USD</span></p>
+            <p class="plan__billing">+ <span data-precio="mes-clientes">$97</span> <span data-moneda>USD</span>/mes · Plan de Tienda Activa</p>
+            <p class="plan__cuotas" data-cuotas="clientes" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> además querés un sistema que guarde a cada cliente que te escribe y tus cuentas de publicidad listas para llevar gente a tu tienda.</p>
-            <a class="btn btn--primary btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes." target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--primary btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes." data-wa-plan="Tienda + Clientes" target="_blank" rel="noopener">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
@@ -343,10 +349,11 @@
           <article class="plan reveal">
             <p class="plan__name">Tienda + Clientes + IA</p>
             <h3 class="plan__tagline">Para no perder ningún cliente</h3>
-            <p class="plan__price"><span class="plan__amount">$2.500</span> <span class="plan__currency">USD</span></p>
-            <p class="plan__billing">+ $197 USD/mes · Plan de Tienda Activa + IA</p>
+            <p class="plan__price"><span class="plan__amount" data-precio="ia">$2.500</span> <span class="plan__currency" data-moneda>USD</span></p>
+            <p class="plan__billing">+ <span data-precio="mes-ia">$197</span> <span data-moneda>USD</span>/mes · Plan de Tienda Activa + IA</p>
+            <p class="plan__cuotas" data-cuotas="ia" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> además querés que una IA responda al instante en todas tus plataformas y le haga seguimiento a cada cliente, para no perder ninguna venta.</p>
-            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes%20%2B%20IA." target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes%20%2B%20IA." data-wa-plan="Tienda + Clientes + IA" target="_blank" rel="noopener">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
