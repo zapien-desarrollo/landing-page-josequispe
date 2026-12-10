@@ -59,7 +59,7 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#ejemplo">Ejemplo</a></li>
+        <li><a class="nav__link" href="#ejemplo">Ejemplos</a></li>
         <li><a class="nav__link" href="#planes">Planes</a></li>
         <li><a class="nav__link" href="#proceso">Cómo trabajamos</a></li>
         <li><a class="nav__link" href="#preguntas">Preguntas</a></li>
@@ -183,29 +183,69 @@
       </div>
     </section>
 
-    <!-- ===== EJEMPLO ===== -->
+    <!-- ===== EJEMPLOS ===== -->
     <section class="section section--soft" id="ejemplo">
       <div class="container">
-        <div class="example reveal">
-          <a class="example__media" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="images/demo-tienda-online.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
-          </a>
-          <div class="example__body">
-            <p class="eyebrow">Ejemplo</p>
-            <h2 class="section__title">Así se ve una tienda hecha por Zapien</h2>
-            <p class="example__text">
-              <b>CUMBRE</b> es una tienda de demostración en Tiendanube para una marca de equipo de montaña:
-              diseño a medida con la identidad de la marca, catálogo por categorías, fichas con talles y
-              cuotas con Mercado Pago. Entrá desde el celular y recorrela como lo haría uno de tus clientes.
-            </p>
-            <ul class="tags"><li>Diseño a medida</li><li>Pensada para el celular</li><li>Talles y variantes</li><li>Mercado Pago</li></ul>
-            <div class="example__actions">
-              <a class="btn btn--primary btn--sm" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener">Ver la tienda</a>
-              <a class="btn btn--ghost btn--sm" href="https://adventure35.mitiendanube.com/productos/campera-impermeable-cordon/" target="_blank" rel="noopener">Ver un producto</a>
+        <header class="section__head reveal">
+          <p class="eyebrow">Ejemplos</p>
+          <h2 class="section__title">Así se ve una tienda hecha por Zapien</h2>
+          <p class="section__lead">
+            Tiendas de demostración funcionando. Entrá desde el celular y recorrelas como lo haría
+            uno de tus clientes.
+          </p>
+        </header>
+      </div>
+
+      <!-- Carrusel en cilindro: main.js curva las cards según su distancia al centro.
+           Para sumar una demo: una card .demo acá y un botón en .demos__dots, en el mismo orden -->
+      <div class="demos reveal">
+        <div class="demos__track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Tiendas de ejemplo">
+          <article class="demo">
+            <a class="demo__media" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/demo-tienda-online.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
+            </a>
+            <div class="demo__body">
+              <p class="demo__sector">Equipo de montaña · Tiendanube</p>
+              <h3>CUMBRE</h3>
+              <p>Tienda en Tiendanube con diseño a medida para una marca de equipo de montaña: catálogo por categorías, fichas con talles y cuotas con Mercado Pago.</p>
+              <ul class="tags"><li>Tiendanube</li><li>Diseño a medida</li><li>Talles y variantes</li><li>Mercado Pago</li></ul>
+              <div class="demo__actions">
+                <a class="btn btn--primary btn--sm" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener">Ver tienda</a>
+                <a class="btn btn--ghost btn--sm" href="https://adventure35.mitiendanube.com/productos/campera-impermeable-cordon/" target="_blank" rel="noopener">Ver un producto</a>
+              </div>
             </div>
-            <p class="example__disclaimer">Tienda de demostración: los productos no están a la venta.</p>
-          </div>
+          </article>
+
+          <article class="demo">
+            <a class="demo__media" href="https://landing-page-tienda-deportiva.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/demo-tienda-deportiva.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
+            </a>
+            <div class="demo__body">
+              <p class="demo__sector">Ropa deportiva</p>
+              <h3>TRAZO</h3>
+              <p>Tienda de ropa deportiva con talles y stock por talle, carrito con envío gratis, cálculo de envío por código postal y un asistente que responde las 24 horas.</p>
+              <ul class="tags"><li>Stock por talle</li><li>Carrito</li><li>Cálculo de envío</li><li>Asistente 24 hs</li></ul>
+              <div class="demo__actions">
+                <a class="btn btn--primary btn--sm" href="https://landing-page-tienda-deportiva.vercel.app" target="_blank" rel="noopener">Ver tienda</a>
+                <a class="btn btn--ghost btn--sm" href="https://landing-page-tienda-deportiva.vercel.app/producto?id=calza-core" target="_blank" rel="noopener">Ver un producto</a>
+              </div>
+            </div>
+          </article>
         </div>
+
+        <div class="demos__nav">
+          <button type="button" class="demos__arrow" data-dir="-1" aria-label="Tienda anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <div class="demos__dots" role="group" aria-label="Elegir tienda">
+            <button type="button" class="is-active" aria-pressed="true" aria-label="CUMBRE"></button>
+            <button type="button" aria-pressed="false" aria-label="TRAZO"></button>
+          </div>
+          <button type="button" class="demos__arrow" data-dir="1" aria-label="Tienda siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <p class="demos__note">Tiendas de demostración: los productos no están a la venta.</p>
       </div>
     </section>
 

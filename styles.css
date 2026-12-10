@@ -764,22 +764,44 @@ p { margin: 0; }
   color: var(--color-tinta);
 }
 
-/* ---------- Ejemplo (CUMBRE) ---------- */
-.example {
+/* ---------- Ejemplos (carrusel en cilindro) ---------- */
+.demos { --card-w: min(475px, 86vw); }
+/* Todas las cards se apilan en la misma celda; main.js las reparte sobre el cilindro */
+.demos__track {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-.example__media {
-  display: block;
+  justify-content: center;
+  padding: 24px 0 40px;
   overflow: hidden;
-  border: 1px solid var(--color-tinta);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-offset);
-  background: var(--color-fondo);
+  perspective: 1600px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  /* Bordes difuminados: refuerza la sensación de que las cards giran hacia atrás */
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  outline: none;
 }
-.example__media img {
+.demos__track.is-dragging { cursor: grabbing; }
+.demos__track:focus-visible { box-shadow: inset 0 0 0 2px var(--color-dorado); border-radius: var(--radius); }
+.demos__track img { -webkit-user-drag: none; }
+
+.demo {
+  grid-area: 1 / 1;
+  width: var(--card-w);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-linea);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+/* Las cards laterales se tocan para traerlas al frente, no para navegar */
+.demo:not(.is-active) { cursor: pointer; }
+.demo:not(.is-active) .demo__body { pointer-events: none; }
+.demo__media { display: block; overflow: hidden; background: var(--color-fondo-suave); }
+.demo__media img {
   width: 100%;
   height: auto;
   aspect-ratio: 12 / 7;
@@ -787,11 +809,75 @@ p { margin: 0; }
   object-position: top left;
   transition: transform 0.6s var(--ease);
 }
-.example__media:hover img { transform: scale(1.03); }
-.example__text { margin: 18px 0 22px; color: var(--color-gris); }
-.example__text b { color: var(--color-tinta); }
-.example__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.example__disclaimer { margin-top: 14px; font-size: 0.78rem; color: var(--color-gris); }
+.demo.is-active:hover .demo__media img { transform: scale(1.03); }
+.demo__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 26px 26px;
+}
+.demo__sector {
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-dorado-texto);
+}
+.demo h3 {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.demo__body > p:not(.demo__sector) {
+  font-size: 0.9rem;
+  color: var(--color-gris);
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.demo .tags { margin: 0 0 22px; }
+.demo__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.demo__actions .btn { flex: 1 1 auto; }
+
+.demos__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+.demos__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-linea-fuerte);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, opacity 0.25s;
+}
+.demos__arrow:hover { background: var(--color-tinta); color: var(--color-superficie); }
+.demos__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.demos__dots { display: flex; gap: 6px; }
+.demos__dots button {
+  width: 8px; height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-linea);
+  cursor: pointer;
+  transition: width 0.3s var(--ease), background 0.3s;
+}
+.demos__dots button.is-active { width: 24px; background: var(--color-dorado); }
+
+.demos__note { margin-top: 18px; text-align: center; font-size: 0.78rem; color: var(--color-gris); }
 
 /* ---------- Medios de pago ---------- */
 .payments {
@@ -1079,7 +1165,6 @@ p { margin: 0; }
   .hero__visual { max-width: 520px; width: 100%; margin-inline: auto; }
   .plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
   .plan__tagline, .plan__ideal { min-height: 0; }
-  .example,
   .faq-layout,
   .contact { grid-template-columns: 1fr; }
   .faq-layout .section__head { position: static; }
@@ -1115,6 +1200,7 @@ p { margin: 0; }
   .float-card__msg { font-size: 0.74rem; }
   .phone { border-radius: 20px; padding: 5px; }
   .phone__screen { border-radius: 16px; }
+  .demos__track { mask-image: none; }
   .faq details p { padding-right: 0; }
   .founder { flex-direction: column; align-items: flex-start; }
   .hero::before { right: -4%; width: 48px; height: 220px; }
