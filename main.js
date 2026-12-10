@@ -392,13 +392,12 @@
   }
 
   /* ---------- Precios según el país ----------
-     En Argentina, pesos con 3 cuotas sin interés; en el resto, dólares.
+     En Argentina, pesos con cuotas sin interés (cuántas, lo dice data-cuotas-n de cada plan); en el resto, dólares.
      El país lo da /api/pais (Vercel). Si la persona elige una moneda, se respeta en sus próximas visitas. */
   const PRECIOS = {
     USD: { tienda: 450, clientes: 650, ia: 2500, mant: 29, 'mes-clientes': 97, 'mes-ia': 197 },
     ARS: { tienda: 450000, clientes: 650000, ia: 1600000, mant: 29000, 'mes-clientes': 67000, 'mes-ia': 119000 },
   };
-  const CUOTAS = 3;
   const plansEl = document.querySelector('.plans');
   if (plansEl) {
     const pesos = (n) => '$' + Math.round(n).toLocaleString('es-AR');
@@ -408,7 +407,8 @@
       document.querySelectorAll('[data-moneda]').forEach((el) => { el.textContent = m; });
       document.querySelectorAll('[data-cuotas]').forEach((el) => {
         el.hidden = m !== 'ARS';
-        el.textContent = `o ${CUOTAS} cuotas sin interés de ${pesos(p[el.dataset.cuotas] / CUOTAS)}`;
+        const n = Number(el.dataset.cuotasN);
+        el.textContent = `Hasta ${n} cuotas sin interés de ${pesos(p[el.dataset.cuotas] / n)}`;
       });
       document.querySelectorAll('[data-moneda-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.monedaBtn === m)));
       document.querySelectorAll('[data-wa-plan]').forEach((a) => {
