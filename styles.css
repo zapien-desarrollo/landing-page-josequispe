@@ -627,6 +627,16 @@ p { margin: 0; }
   border: 1px solid var(--color-linea);
   border-radius: var(--radius);
   padding: 32px 28px;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+/* En PC, el plan bajo el cursor sube y los otros dos se atenúan: así se lee de a uno */
+@media (hover: hover) and (min-width: 941px) {
+  .plans:has(.plan:hover) .plan:not(:hover) { opacity: 0.45; }
+  .plan:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-tinta);
+    box-shadow: var(--shadow-offset);
+  }
 }
 .plan--featured {
   border-color: var(--color-tinta);
@@ -745,25 +755,6 @@ p { margin: 0; }
 }
 .plans__note a { color: var(--color-dorado-texto); font-weight: 600; }
 
-/* ---------- Etiquetas ---------- */
-.tags {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.tags li {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--color-fondo);
-  border: 1px solid var(--color-linea);
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--color-tinta);
-}
-
 /* ---------- Ejemplos (carrusel en cilindro) ---------- */
 .demos { --card-w: min(475px, 86vw); }
 /* Todas las cards se apilan en la misma celda; main.js las reparte sobre el cilindro */
@@ -840,7 +831,6 @@ p { margin: 0; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.demo .tags { margin: 0 0 22px; }
 .demo__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 .demo__actions .btn { flex: 1 1 auto; }
 
@@ -1204,6 +1194,18 @@ p { margin: 0; }
   .faq details p { padding-right: 0; }
   .founder { flex-direction: column; align-items: flex-start; }
   .hero::before { right: -4%; width: 48px; height: 220px; }
+
+  /* Logos de plataformas: los tres en una sola fila */
+  .platforms { margin-top: 28px; }
+  .platforms .logos { flex-wrap: nowrap; gap: 18px; }
+  .platforms .logos li { font-size: 0.9rem; gap: 6px; }
+  .platforms .logos img { width: 20px; height: 20px; }
+  .platforms .logos .logos__wordmark { width: auto; height: 20px; }
+  .platforms .logos .logos__woo { height: 23px; }
+
+  /* Medios de pago: título arriba y logos en dos columnas parejas */
+  .payments__inner { flex-direction: column; gap: 18px; }
+  .logos--payments { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 16px 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
