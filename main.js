@@ -168,6 +168,13 @@
       msg: '"¿Qué número llevo para trail?" "Medio más que el tuyo: en las bajadas el pie va para adelante."',
       link: 'https://landing-page-tienda-deportiva.vercel.app',
     },
+    {
+      label: 'Nácar',
+      url: 'landing-page-joyeria-zapien.vercel.app',
+      msgLabel: 'Asistente 24 hs · 22:31',
+      msg: '"No sé su talle de anillo" "Apoyá uno que use sobre la guía y elegí el círculo. Si no le queda, el cambio es gratis."',
+      link: 'https://landing-page-joyeria-zapien.vercel.app',
+    },
   ];
   const showcase = document.querySelector('.showcase');
   if (showcase) {
