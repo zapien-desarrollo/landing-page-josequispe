@@ -1,13 +1,14 @@
 # Landing page · Zapien
 
-Landing page de Zapien: tiendas online (creación o rediseño) para negocios de
-toda Latinoamérica que hoy venden por DM / WhatsApp. Tres planes en USD:
-Esencial, Growth y Automática. La oferta completa está en `../oferta-publico.txt`.
+Landing page de Zapien: tiendas online hechas a la medida de cada negocio (creación o
+rediseño), para negocios de Latinoamérica que hoy venden por Instagram y WhatsApp.
+Tres planes: Tienda, Tienda + Clientes y Tienda + Clientes + IA. La oferta completa, con la
+investigación de por qué alguien se hace una tienda online, está en `../oferta-publico.txt`.
 
 ## Stack
 
-Sitio estático sin build: `index.html`, `styles.css`, `main.js`.
-Se despliega en Vercel automáticamente con cada push a la rama `main`.
+Sitio estático sin build (`index.html`, `styles.css`, `main.js`) más una función de Vercel
+(`api/precios.js`). Se despliega en Vercel automáticamente con cada push a la rama `main`.
 URL de producción: https://zapien-desarrollo.vercel.app
 Repo: https://github.com/zapien-desarrollo/landing-page-josequispe
 
@@ -16,6 +17,28 @@ Repo: https://github.com/zapien-desarrollo/landing-page-josequispe
 ```bash
 npx serve .
 ```
+
+Con `serve` la función `/api/precios` no existe, así que se ven los precios en dólares. Para
+probarla, `vercel dev`.
+
+## Precios según el país
+
+El HTML trae los precios en dólares. Al cargar, `main.js` pide `/api/precios`, que mira el país
+de la visita (`x-vercel-ip-country`, lo agrega Vercel) y responde solo los precios de ese país:
+
+- **Argentina:** pesos, con cuotas sin interés (hasta 3 en Tienda y Tienda + Clientes, hasta 6
+  en Tienda + Clientes + IA; la cantidad está en `data-cuotas-n` de cada plan). El mensaje de
+  WhatsApp de cada plan agrega "(precio en pesos)".
+- **Resto de los países:** dólares, sin cuotas. Los pesos nunca llegan a su navegador.
+
+No hay botón para cambiar de moneda: la decide solo el país. Para cambiar un precio, editar
+`api/precios.js` (y, si es en dólares, también el número que trae el HTML).
+
+| Plan | Argentina | Resto |
+|---|---|---|
+| Tienda | $450.000 ARS, pago único (mantenimiento opcional $29.000/mes) | $450 USD (mantenimiento $29/mes) |
+| Tienda + Clientes | $650.000 ARS + $67.000/mes | $650 USD + $97/mes |
+| Tienda + Clientes + IA | $1.600.000 ARS + $119.000/mes | $2.500 USD + $197/mes |
 
 ## Branding
 
@@ -28,13 +51,24 @@ como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
 
 ## Secciones
 
-- [x] Hero con logos de Tiendanube, Shopify y WooCommerce y vitrina rotativa de demos
-  (hoy solo CUMBRE; para sumar una: captura en el HTML + entrada en `DEMOS` de `main.js`)
-- [x] Problema ("¿Te suena?"): historia que avanza con el scroll, un texto por vez, y termina en la solución
-- [x] Ejemplo: CUMBRE en Tiendanube
-- [x] Planes (Esencial / Growth / Automática), con "Qué incluye" desplegable
+- [x] Hero: "Para hacer crecer tu negocio" / "Hacemos tiendas online que venden." / "Hechas a la
+  medida de tu negocio…", con logos de Tiendanube, Shopify y WooCommerce y vitrina rotativa de
+  las 5 demos (Coirón, Nácar, Cedrón, Batista y Cumbre)
+- [x] "¿Te suena?": historia que avanza con el scroll, una oración grande por pantalla. Instagram
+  trae gente pero muchos no compran → 3 problemas, uno por plan → cierre "Convertí más consultas
+  en ventas y hacé crecer tu negocio sin trabajar el doble."
+- [x] Ejemplos: carrusel con las 5 tiendas demo
+- [x] Planes (Tienda / Tienda + Clientes / Tienda + Clientes + IA), con "Qué incluye"
+  desplegable y la nota de que se puede pasar de plan pagando solo la diferencia
 - [x] Cómo trabajamos (pendiente: explicarlo mejor)
-- [x] Quién está detrás (con iniciales; falta la foto)
+- [x] Quién está detrás: presentación de José con su propio texto (con iniciales; falta la foto)
 - [x] Preguntas frecuentes
 - [x] Medios de pago (Mercado Pago, Payoneer, Wise, Binance)
 - [x] Contacto (formulario que arma el mensaje de WhatsApp, con país y plan)
+
+## Sumar una demo
+
+Captura de escritorio (1200×700) y de celular (390×780) en `images/`, una imagen en
+`.browser__screen` y otra en `.phone__screen`, un botón en `.showcase__dots` y una entrada en
+`DEMOS` de `main.js`, en el mismo orden. Para el carrusel de Ejemplos, una card `.demo` y su
+botón en `.demos__dots`.
