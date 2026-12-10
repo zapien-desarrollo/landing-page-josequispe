@@ -155,13 +155,6 @@
   // Una entrada por demo, en el mismo orden que las capturas y los puntos del HTML
   const DEMOS = [
     {
-      label: 'CUMBRE',
-      url: 'adventure35.mitiendanube.com',
-      msgLabel: 'Nueva venta · 02:14',
-      msg: 'Campera Cordón, talle M. Pagada y con envío elegido. Vos estabas durmiendo.',
-      link: '#ejemplo',
-    },
-    {
       label: 'Coirón',
       url: 'landing-page-tienda-deportiva.vercel.app',
       msgLabel: 'Asistente 24 hs · 23:47',
@@ -189,6 +182,13 @@
       msg: '"Mido 94 de busto, ¿qué talle soy?" "Sos talle M. Si tu cadera es más grande, fijate con el buscador de talle."',
       link: 'https://landing-page-ropa.vercel.app',
     },
+    {
+      label: 'Cumbre',
+      url: 'landing-page-camping.vercel.app',
+      msgLabel: 'Asistente 24 hs · 23:58',
+      msg: '"¿Qué bolsa llevo para 0 °C?" "La Tupungato: confort 0 °C. Sumale un aislante, sin él el frío del suelo pasa igual."',
+      link: 'https://landing-page-camping.vercel.app',
+    },
   ];
   const showcase = document.querySelector('.showcase');
   if (showcase) {
@@ -213,7 +213,7 @@
       });
       url.textContent = DEMOS[i].url;
       label.textContent = DEMOS[i].label;
-      // CUMBRE baja a la sección de ejemplo; las demás demos abren su sitio en otra pestaña
+      // Un link interno (#...) baja a esa sección; uno externo abre el sitio en otra pestaña
       link.href = DEMOS[i].link;
       const externo = DEMOS[i].link.startsWith('http');
       link.target = externo ? '_blank' : '';
