@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zapien · Tiendas online, webs y automatizaciones para negocios</title>
-  <meta name="description" content="En Zapien armamos tiendas online, páginas web, automatizaciones, CRM y publicidad en Meta Ads para negocios de Mendoza y todo el país. Pedí tu presupuesto por WhatsApp." />
+  <title>Zapien · Tiendas online que venden solas, para negocios que venden por DM</title>
+  <meta name="description" content="¿Vendés por Instagram o WhatsApp y se te escapan clientes? En Zapien creamos o rediseñamos tu tienda online en Tiendanube, Shopify o WooCommerce. Para toda Latinoamérica, desde $450 USD." />
   <meta name="theme-color" content="#f7f5f0" />
   <meta name="facebook-domain-verification" content="vipyr8ikb2fvwp80j8gro6vptzsqyi" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Zapien · Tiendas online, webs y automatizaciones para negocios" />
-  <meta property="og:description" content="En Zapien armamos tu tienda online, tu web y automatizamos tu atención para que vendas más y pierdas menos tiempo." />
+  <meta property="og:title" content="Zapien · Tiendas online que venden solas, para negocios que venden por DM" />
+  <meta property="og:description" content="Dejá de vender por DM: tu tienda online vende sola mientras vos preparás los pedidos. Para negocios de toda Latinoamérica." />
   <meta property="og:site_name" content="Zapien" />
   <meta property="og:image" content="https://zapien-desarrollo.vercel.app/images/og-zapien.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_AR" />
+  <meta property="og:locale" content="es_LA" />
   <meta property="og:url" content="https://zapien-desarrollo.vercel.app" />
 
   <link rel="icon" href="images/brand/favicon-32.png" type="image/png" sizes="32x32" />
@@ -59,12 +59,12 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#servicios">Servicios</a></li>
-        <li><a class="nav__link" href="#ejemplos">Ejemplos</a></li>
+        <li><a class="nav__link" href="#ejemplo">Ejemplo</a></li>
+        <li><a class="nav__link" href="#planes">Planes</a></li>
         <li><a class="nav__link" href="#proceso">Cómo trabajamos</a></li>
         <li><a class="nav__link" href="#preguntas">Preguntas</a></li>
         <li><a class="nav__link" href="#contacto">Contacto</a></li>
-        <li class="nav__cta"><a class="btn btn--dark btn--sm" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20quiero%20pedir%20un%20presupuesto%20para%20mi%20negocio." target="_blank" rel="noopener">Pedí presupuesto</a></li>
+        <li class="nav__cta"><a class="btn btn--dark btn--sm" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20quiero%20mi%20tienda%20online." target="_blank" rel="noopener">Quiero mi tienda</a></li>
       </ul>
     </nav>
   </header>
@@ -74,286 +74,224 @@
     <section class="hero" id="inicio">
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="eyebrow load-in">Mendoza y todo el país</p>
-          <h1 class="hero__title load-in">Más clientes para tu negocio, <em>desde internet.</em></h1>
+          <p class="eyebrow load-in">Tiendas online para toda Latinoamérica</p>
+          <h1 class="hero__title load-in">Hacemos tiendas online <em>que venden.</em></h1>
           <p class="hero__lead load-in">
-            En <strong>Zapien</strong> armamos tu tienda online, tu web y automatizamos tu atención
-            para que vendas más y pierdas menos tiempo.
+            Si ya vendés por Instagram o WhatsApp y se te van clientes porque no llegás a responder,
+            en <strong>Zapien</strong> te armamos una tienda online donde eligen, pagan y vos solo preparás el pedido.
           </p>
           <div class="hero__actions load-in">
-            <a class="btn btn--primary" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20pedir%20un%20presupuesto%20para%20mi%20negocio." target="_blank" rel="noopener">
-              Pedí tu presupuesto
+            <a class="btn btn--primary" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20mi%20tienda%20online." target="_blank" rel="noopener">
+              Quiero mi tienda
             </a>
-            <a class="btn btn--ghost" href="#ejemplos">Ver cómo queda una tienda</a>
+            <a class="btn btn--ghost" href="#planes">Ver planes y precios</a>
+          </div>
+          <div class="platforms load-in">
+            <p class="platforms__label">Creamos o rediseñamos tu tienda en</p>
+            <ul class="logos">
+              <li><img class="logos__wordmark" src="images/logos/tiendanube.svg" alt="Tiendanube" width="160" height="27" /></li>
+              <li><img src="images/logos/shopify.svg" alt="" width="24" height="24" /><span>Shopify</span></li>
+              <li><img class="logos__wordmark logos__woo" src="images/logos/woocommerce.svg" alt="WooCommerce" width="120" height="25" /></li>
+            </ul>
           </div>
         </div>
 
         <div class="hero__visual load-in">
-          <!-- Vitrina con capturas reales de las demos; rota sola (ver main.js) -->
+          <!-- Vitrina rotativa: para sumar una demo, agregar su captura en .browser__screen y .phone__screen,
+               un botón en .showcase__dots y una entrada en DEMOS (main.js), en el mismo orden -->
           <div class="showcase" aria-hidden="true">
             <div class="browser">
               <div class="browser__bar">
                 <span></span><span></span><span></span>
-                <p class="browser__url" id="showcase-url">cerropropiedades.com.ar</p>
+                <p class="browser__url" id="showcase-url">adventure35.mitiendanube.com</p>
               </div>
               <div class="browser__screen">
-                <img class="is-active" src="images/demo-inmobiliaria.webp" alt="" width="1200" height="700" fetchpriority="high" />
-                <img src="images/demo-estudio-contable.webp" alt="" width="1200" height="700" loading="lazy" />
-                <img src="images/demo-concesionaria.webp" alt="" width="1200" height="700" loading="lazy" />
-                <img src="images/demo-tienda-online.webp" alt="" width="1200" height="700" loading="lazy" />
+                <img class="is-active" src="images/demo-tienda-online.webp" alt="" width="1200" height="700" fetchpriority="high" />
               </div>
             </div>
 
             <div class="phone">
               <div class="phone__screen">
-                <img class="is-active" src="images/demo-inmobiliaria-movil.webp" alt="" width="390" height="780" />
-                <img src="images/demo-estudio-contable-movil.webp" alt="" width="390" height="780" loading="lazy" />
-                <img src="images/demo-concesionaria-movil.webp" alt="" width="390" height="780" loading="lazy" />
-                <img src="images/demo-tienda-online-movil.webp" alt="" width="390" height="780" loading="lazy" />
+                <img class="is-active" src="images/demo-tienda-online-movil.webp" alt="" width="390" height="780" />
               </div>
             </div>
 
             <div class="float-card float-card--chat">
               <p class="float-card__label">
-                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-                Nueva consulta desde la web
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/></svg>
+                <span id="showcase-msg-label">Nueva venta · 02:14</span>
               </p>
-              <p class="float-card__msg" id="showcase-msg">Hola, me interesa la casa con pileta en Chacras. ¿Sigue disponible?</p>
+              <p class="float-card__msg" id="showcase-msg">Campera Cordón, talle M. Pagada y con envío elegido. Vos estabas durmiendo.</p>
             </div>
           </div>
 
           <div class="showcase__caption">
             <div class="showcase__dots" role="group" aria-label="Elegir demo">
-              <button type="button" class="is-active" aria-pressed="true" aria-label="Inmobiliaria"></button>
-              <button type="button" aria-pressed="false" aria-label="Estudio contable"></button>
-              <button type="button" aria-pressed="false" aria-label="Concesionaria"></button>
-              <button type="button" aria-pressed="false" aria-label="Tienda online"></button>
+              <button type="button" class="is-active" aria-pressed="true" aria-label="CUMBRE"></button>
             </div>
-            <p>Demo: <b id="showcase-label">Inmobiliaria</b> · <a href="#ejemplos">Ver ejemplos</a></p>
+            <p>Demo: <b id="showcase-label">CUMBRE</b> · <a href="#ejemplo">Ver ejemplo</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SERVICIOS ===== -->
-    <section class="section" id="servicios">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Servicios</p>
-          <h2 class="section__title">Lo que hacemos por tu negocio</h2>
-          <p class="section__lead">
-            No arrancamos por "hacer una página": arrancamos por entender cómo llegan tus clientes
-            y armamos la herramienta que hace falta para que lleguen más.
-          </p>
-        </header>
-
-        <div class="services">
-
-          <article class="service reveal">
-            <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <h3>Tiendas online</h3>
-            <p>Tu tienda en Tiendanube con una imagen propia, para vender las 24 horas sin depender del local.</p>
-            <ul>
-              <li>Catálogo y carrito de compras</li>
-              <li>Cobros con Mercado Pago</li>
-              <li>Envíos y retiro en el local</li>
-            </ul>
-          </article>
-          <article class="service reveal">
-            <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <h3>Páginas web</h3>
-            <p>Landing pages, sitios institucionales y catálogos con diseño a medida, rápidos y listos para aparecer en Google.</p>
-            <ul>
-              <li>Diseño propio y adaptado al celular</li>
-              <li>Botón de WhatsApp y formularios</li>
-              <li>Optimización básica para Google</li>
-            </ul>
-          </article>
-
-          <article class="service reveal">
-            <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-            <h3>Automatizaciones</h3>
-            <p>Que el trabajo repetitivo lo haga el sistema y vos te ocupes de atender y vender.</p>
-            <ul>
-              <li>Respuestas automáticas por WhatsApp</li>
-              <li>Turnos y recordatorios</li>
-              <li>Avisos de pedidos y consultas</li>
-            </ul>
-          </article>
-
-          <article class="service reveal">
-            <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-            <h3>Publicidad en Meta Ads</h3>
-            <p>Campañas en Instagram y Facebook apuntadas a tu zona y a tu cliente ideal, conectadas a tu web y tu WhatsApp.</p>
-            <ul>
-              <li>Segmentación por zona e intereses</li>
-              <li>Anuncios que llevan a una consulta</li>
-              <li>Seguimiento de resultados</li>
-            </ul>
-          </article>
-
-          <article class="service reveal">
-            <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3A6.5 6.5 0 0 1 21.5 20"/></svg>
-            <h3>CRM</h3>
-            <p>Todas tus consultas y clientes en un solo lugar, para hacer seguimiento y que ningún interesado se pierda.</p>
-            <ul>
-              <li>Historial de cada cliente</li>
-              <li>Etapas de venta claras</li>
-              <li>Recordatorios de seguimiento</li>
-            </ul>
-          </article>
-
-          <article class="service service--cta reveal">
-            <h3>¿Necesitás algo distinto?</h3>
-            <p>Si tenés una idea o un problema puntual en tu negocio, contanos y vemos juntos cómo resolverlo.</p>
-            <a class="btn btn--light" href="#contacto">Contanos tu idea</a>
-          </article>
-        </div>
+    <!-- ===== PROBLEMA (se lee al scrollear: main.js muestra un texto por vez) ===== -->
+    <section class="story" id="problema" aria-label="¿Te suena?">
+      <div class="story__stage">
+        <p class="eyebrow story__eyebrow">¿Te suena?</p>
+        <ol class="story__slides">
+          <li class="story__slide story__slide--intro">
+            <h2 class="story__title">Tenés buen producto. Tenés clientes. <em>Pero el celular no te suelta.</em></h2>
+            <p class="story__text">Vender por mensajes funciona, hasta que funciona demasiado bien.</p>
+          </li>
+          <li class="story__slide">
+            <p class="story__num">01</p>
+            <h3 class="story__title">Respondés "¿precio?", "¿stock?" y "¿envío?" cien veces por día.</h3>
+            <p class="story__text">A mano, una por una. Siempre las mismas tres preguntas.</p>
+          </li>
+          <li class="story__slide">
+            <p class="story__num">02</p>
+            <h3 class="story__title">Si tardás 5 minutos, te compran en otro lado.</h3>
+            <p class="story__text">El cliente no espera: se va con la marca que le contestó primero.</p>
+          </li>
+          <li class="story__slide">
+            <p class="story__num">03</p>
+            <h3 class="story__title">A las 11 de la noche seguís respondiendo.</h3>
+            <p class="story__text">Y cuando por fin dormís, no vendés: los mensajes de la madrugada se enfrían hasta el otro día.</p>
+          </li>
+          <li class="story__slide">
+            <p class="story__num">04</p>
+            <h3 class="story__title">En el local vendés bien. Online, es un caos.</h3>
+            <p class="story__text">Alguien se la pasa contestando DMs en vez de vender.</p>
+          </li>
+          <li class="story__slide">
+            <p class="story__num">05</p>
+            <h3 class="story__title">Y la tienda que armaste a las apuradas no vende.</h3>
+            <p class="story__text">Sin buenas fotos, sin stock al día y sin un botón de compra claro.</p>
+          </li>
+          <li class="story__slide story__slide--answer">
+            <p class="story__num">La solución</p>
+            <h3 class="story__title">Imaginá que el cliente entra, elige y paga solo.</h3>
+            <p class="story__text">Y vos solo preparás el pedido. Eso hacemos: tiendas online que venden por vos.</p>
+            <a class="btn btn--primary" href="#ejemplo">Mirá cómo queda</a>
+          </li>
+        </ol>
+        <div class="story__progress" aria-hidden="true"><span></span></div>
       </div>
     </section>
 
-    <!-- ===== DIFERENCIALES ===== -->
-    <section class="section section--dark" id="por-que">
+    <!-- ===== EJEMPLO ===== -->
+    <section class="section section--soft" id="ejemplo">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Por qué trabajar con nosotros</p>
-          <h2 class="section__title">Una página que trabaja para tu negocio</h2>
-          <p class="section__lead">
-            Que se vea bien es el punto de partida. Lo importante es que el cliente entienda
-            rápido qué ofrecés y te escriba.
-          </p>
-        </header>
-
-        <div class="features">
-          <div class="feature reveal">
-            <span class="feature__num">01</span>
-            <h3>Rápida</h3>
-            <p>Carga en segundos aunque tu cliente esté con datos móviles. Una página lenta pierde visitas antes de mostrar nada.</p>
-          </div>
-          <div class="feature reveal">
-            <span class="feature__num">02</span>
-            <h3>Pensada para el celular</h3>
-            <p>La mayoría de tus clientes te va a encontrar desde el teléfono. Diseñamos primero para esa pantalla.</p>
-          </div>
-          <div class="feature reveal">
-            <span class="feature__num">03</span>
-            <h3>Hecha para vender</h3>
-            <p>Cada sección lleva a una acción concreta: escribirte, reservar, pedir un turno o comprar.</p>
-          </div>
-          <div class="feature reveal">
-            <span class="feature__num">04</span>
-            <h3>Lista para Google</h3>
-            <p>Estructura, textos y velocidad preparados para que te encuentren cuando buscan lo que hacés.</p>
-          </div>
-          <div class="feature reveal">
-            <span class="feature__num">05</span>
-            <h3>Trato directo</h3>
-            <p>Hablás directo con quien arma tu proyecto. Sin intermediarios y explicado en simple.</p>
-          </div>
-          <div class="feature reveal">
-            <span class="feature__num">06</span>
-            <h3>Acompañamiento</h3>
-            <p>Después de publicarla te enseñamos a usarla y seguimos disponibles para cambios y mejoras.</p>
+        <div class="example reveal">
+          <a class="example__media" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="images/demo-tienda-online.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
+          </a>
+          <div class="example__body">
+            <p class="eyebrow">Ejemplo</p>
+            <h2 class="section__title">Así se ve una tienda hecha por Zapien</h2>
+            <p class="example__text">
+              <b>CUMBRE</b> es una tienda de demostración en Tiendanube para una marca de equipo de montaña:
+              diseño a medida con la identidad de la marca, catálogo por categorías, fichas con talles y
+              cuotas con Mercado Pago. Entrá desde el celular y recorrela como lo haría uno de tus clientes.
+            </p>
+            <ul class="tags"><li>Diseño a medida</li><li>Pensada para el celular</li><li>Talles y variantes</li><li>Mercado Pago</li></ul>
+            <div class="example__actions">
+              <a class="btn btn--primary btn--sm" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener">Ver la tienda</a>
+              <a class="btn btn--ghost btn--sm" href="https://adventure35.mitiendanube.com/productos/campera-impermeable-cordon/" target="_blank" rel="noopener">Ver un producto</a>
+            </div>
+            <p class="example__disclaimer">Tienda de demostración: los productos no están a la venta.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== EJEMPLOS ===== -->
-    <section class="section" id="ejemplos">
+    <!-- ===== PLANES ===== -->
+    <section class="section" id="planes">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">Ejemplos</p>
-          <h2 class="section__title">Mirá cómo podría quedar tu página</h2>
+          <p class="eyebrow">Planes</p>
+          <h2 class="section__title">Elegí cuánto querés dejar de responder</h2>
           <p class="section__lead">
-            Demos funcionando por rubro, con datos de ejemplo. Entrá, probá los filtros y
-            los formularios como lo haría uno de tus clientes.
+            Tres niveles, para crear tu tienda desde cero o rediseñar la que ya tenés.
           </p>
         </header>
-      </div>
 
-      <!-- Carrusel en cilindro: scroll horizontal nativo; main.js curva las cards según su distancia al centro -->
-      <div class="demos reveal">
-        <div class="demos__track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Demos por rubro">
-          <article class="demo">
-            <a class="demo__media" href="https://landing-page-inmobiliaria-zeta.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="images/demo-inmobiliaria.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
-            </a>
-            <div class="demo__body">
-              <p class="demo__sector">Inmobiliaria</p>
-              <h3>Cerro Propiedades</h3>
-              <p>Sitio con catálogo para una inmobiliaria: buscador por operación, tipo y zona, fichas con galería, mapa y simulador de crédito, emprendimiento en pozo y pedido de tasación.</p>
-              <ul class="tags"><li>Buscador con filtros</li><li>Fichas de propiedades</li><li>Tasaciones</li><li>WhatsApp</li></ul>
-              <div class="demo__actions">
-                <a class="btn btn--primary btn--sm" href="https://landing-page-inmobiliaria-zeta.vercel.app" target="_blank" rel="noopener">Ver demo</a>
-                <a class="btn btn--ghost btn--sm" href="https://landing-page-inmobiliaria-zeta.vercel.app/propiedad?id=CP-1024" target="_blank" rel="noopener">Ver una ficha</a>
-              </div>
-            </div>
+        <div class="plans">
+          <!-- 1. Esencial -->
+          <article class="plan reveal">
+            <p class="plan__name">Tienda Esencial</p>
+            <h3 class="plan__tagline">Para empezar a vender sola</h3>
+            <p class="plan__price"><span class="plan__amount">$450</span> <span class="plan__currency">USD</span></p>
+            <p class="plan__billing">Pago único</p>
+            <p class="plan__ideal"><b>Ideal si</b> hoy vendés por WhatsApp o Instagram y querés tu tienda lista para vender sin depender de los mensajes.</p>
+            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20la%20Tienda%20Esencial." target="_blank" rel="noopener">Quiero la Esencial</a>
+            <details class="plan__details">
+              <summary>Qué incluye</summary>
+              <ul class="plan__list">
+                <li>Creación o rediseño de tu tienda (Tiendanube, Shopify o WooCommerce)</li>
+                <li>Diseño pensado para el celular, que es donde compra el 90%</li>
+                <li>Carga de hasta <b>20 productos</b> con fotos, precios y descripciones</li>
+                <li><b>Control de stock simple:</b> la tienda descuenta sola con cada venta y te avisa cuando te estás quedando sin stock</li>
+                <li><b>Pagos conectados:</b> Mercado Pago, transferencia y tarjeta</li>
+                <li><b>Envíos conectados:</b> correo, moto y retiro en el local</li>
+                <li>Botón de WhatsApp y dominio conectados</li>
+                <li>Capacitación en video: cambiá precios, fotos y stock en 1 minuto</li>
+                <li>30 días de soporte después de la entrega</li>
+              </ul>
+              <p class="plan__foot">Mantenimiento opcional: <b>$29 USD/mes</b> si querés que te cambiemos fotos, precios y banners. Sin él, tu tienda sigue siendo tuya y sigue funcionando.</p>
+            </details>
           </article>
 
-          <article class="demo">
-            <a class="demo__media" href="https://landing-page-estudiocontable.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="images/demo-estudio-contable.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
-            </a>
-            <div class="demo__body">
-              <p class="demo__sector">Estudio contable</p>
-              <h3>Estudio Cerro</h3>
-              <p>Landing para un estudio contable: servicios por perfil, abonos mensuales con pago online, calculadora de categoría de monotributo y calendario de vencimientos por terminación de CUIT.</p>
-              <ul class="tags"><li>Abonos</li><li>Calculadora de monotributo</li><li>Vencimientos</li><li>WhatsApp</li></ul>
-              <div class="demo__actions">
-                <a class="btn btn--primary btn--sm" href="https://landing-page-estudiocontable.vercel.app" target="_blank" rel="noopener">Ver demo</a>
-                <a class="btn btn--ghost btn--sm" href="https://landing-page-estudiocontable.vercel.app/#calculadora" target="_blank" rel="noopener">Probar la calculadora</a>
-              </div>
-            </div>
+          <!-- 2. Growth -->
+          <article class="plan plan--featured reveal">
+            <p class="plan__badge">El más pedido</p>
+            <p class="plan__name">Tienda Growth</p>
+            <h3 class="plan__tagline">Para vender y traer clientes sin perder ninguno</h3>
+            <p class="plan__price"><span class="plan__amount">$650</span> <span class="plan__currency">USD</span></p>
+            <p class="plan__billing">+ $97 USD/mes · Plan de Tienda Activa</p>
+            <p class="plan__ideal"><b>Ideal si</b> ya tenés tienda o ya vendés, pero se te escapan clientes entre los mensajes, o querés hacer publicidad sin perder plata.</p>
+            <a class="btn btn--primary btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20la%20Tienda%20Growth." target="_blank" rel="noopener">Quiero la Growth</a>
+            <details class="plan__details">
+              <summary>Qué incluye</summary>
+              <ul class="plan__list">
+                <li class="plan__all">Todo lo de Esencial, más:</li>
+                <li>Carga de hasta <b>50 productos</b></li>
+                <li><b>Integración con tu CRM:</b> conectamos la tienda con el CRM que ya estés usando para que stock y clientes se actualicen solos. Si no usás ninguno, la tienda queda como tu sistema oficial</li>
+                <li><b>Lista para publicidad:</b> píxel de Meta y TikTok, catálogo conectado y eventos de compra configurados</li>
+                <li><b>Seguimiento automático:</b> quien te escribe o deja sus datos queda guardado y no se pierde</li>
+                <li><b>Carrito abandonado:</b> si alguien dejó la compra a medias, le llega un recordatorio automático</li>
+                <li>Mantenimiento, cambios simples y soporte incluidos</li>
+              </ul>
+              <p class="plan__foot">Tu tienda es tuya aunque canceles el plan: sigue funcionando, pero se apagan el seguimiento automático y el mantenimiento.</p>
+            </details>
           </article>
 
-          <article class="demo">
-            <a class="demo__media" href="https://landing-page-concesionaria.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="images/demo-concesionaria.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
-            </a>
-            <div class="demo__body">
-              <p class="demo__sector">Concesionaria</p>
-              <h3>Cerro Automotores</h3>
-              <p>Sitio con catálogo para una concesionaria: 0 km y usados con filtros, ficha con configurador de versión y color, simulador de cuotas, tu usado como parte de pago y turnos de taller.</p>
-              <ul class="tags"><li>Catálogo de autos</li><li>Financiación</li><li>Toma de usados</li><li>Turnos de taller</li></ul>
-              <div class="demo__actions">
-                <a class="btn btn--primary btn--sm" href="https://landing-page-concesionaria.vercel.app" target="_blank" rel="noopener">Ver demo</a>
-                <a class="btn btn--ghost btn--sm" href="https://landing-page-concesionaria.vercel.app/auto?id=0K-RAV4" target="_blank" rel="noopener">Ver un 0 km</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="demo">
-            <a class="demo__media" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="images/demo-tienda-online.webp" alt="" width="1200" height="700" loading="lazy" decoding="async" />
-            </a>
-            <div class="demo__body">
-              <p class="demo__sector">Tienda online · Tiendanube</p>
-              <h3>CUMBRE</h3>
-              <p>Tienda en Tiendanube para una marca de equipo de montaña: diseño a medida con la identidad de la marca, catálogo por categorías, fichas con talles y cuotas con Mercado Pago. Es una tienda de demostración: los productos no están a la venta.</p>
-              <ul class="tags"><li>Tiendanube</li><li>Diseño a medida</li><li>Talles y variantes</li><li>Mercado Pago</li></ul>
-              <div class="demo__actions">
-                <a class="btn btn--primary btn--sm" href="https://adventure35.mitiendanube.com/" target="_blank" rel="noopener">Ver tienda</a>
-                <a class="btn btn--ghost btn--sm" href="https://adventure35.mitiendanube.com/productos/campera-impermeable-cordon/" target="_blank" rel="noopener">Ver un producto</a>
-              </div>
-            </div>
+          <!-- 3. Automática -->
+          <article class="plan reveal">
+            <p class="plan__name">Tienda Automática</p>
+            <h3 class="plan__tagline">Para vender 24 horas sin responder mensajes</h3>
+            <p class="plan__price"><span class="plan__amount">$950</span> <span class="plan__currency">USD</span></p>
+            <p class="plan__billing">+ $197 USD/mes · Plan de Tienda Activa + IA</p>
+            <p class="plan__ideal"><b>Ideal si</b> ya vendés bien pero no das abasto respondiendo "¿tenés stock?", "¿cuánto sale el envío?" y "¿cómo pago?" todo el día.</p>
+            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20la%20Tienda%20Autom%C3%A1tica." target="_blank" rel="noopener">Quiero la Automática</a>
+            <details class="plan__details">
+              <summary>Qué incluye</summary>
+              <ul class="plan__list">
+                <li class="plan__all">Todo lo de Growth, más:</li>
+                <li>Carga de hasta <b>100 productos</b></li>
+                <li><b>Vendedora automática 24 hs:</b> un agente de IA que responde al instante en tu tienda y en WhatsApp: precios, stock, envíos y formas de pago</li>
+                <li>Cuando el cliente está listo, lo manda a la tienda a pagar solo. Si tiene una duda complicada, te lo pasa a vos con todo el contexto</li>
+                <li>Entrenada con <b>tus</b> productos, <b>tus</b> precios y <b>tu</b> forma de hablar. Nada de respuestas genéricas</li>
+              </ul>
+              <p class="plan__foot">La mensualidad incluye la herramienta, la IA, el mantenimiento y el soporte. Sin ella la IA deja de responder, porque es un servicio prendido todo el día.</p>
+            </details>
           </article>
         </div>
 
-        <div class="demos__nav">
-          <button type="button" class="demos__arrow" data-dir="-1" aria-label="Demo anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          </button>
-          <div class="demos__dots" role="group" aria-label="Elegir demo">
-            <button type="button" class="is-active" aria-pressed="true" aria-label="Inmobiliaria"></button>
-            <button type="button" aria-pressed="false" aria-label="Estudio contable"></button>
-            <button type="button" aria-pressed="false" aria-label="Concesionaria"></button>
-            <button type="button" aria-pressed="false" aria-label="Tienda online"></button>
-          </div>
-          <button type="button" class="demos__arrow" data-dir="1" aria-label="Demo siguiente">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
-        </div>
+        <p class="plans__note reveal">
+          ¿No sabés cuál te conviene? <a href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20quiero%20que%20me%20ayuden%20a%20elegir%20un%20plan." target="_blank" rel="noopener">Contanos cómo vendés hoy</a> y te recomendamos uno.
+        </p>
       </div>
     </section>
 
@@ -362,7 +300,7 @@
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
-          <h2 class="section__title">De la primera charla a tu página publicada</h2>
+          <h2 class="section__title">De la primera charla a tu tienda publicada</h2>
         </header>
 
         <ol class="steps">
@@ -379,7 +317,7 @@
           <li class="step reveal">
             <span class="step__num">3</span>
             <h3>Diseño y desarrollo</h3>
-            <p>Armamos la página y la ves avanzar en un link de prueba, desde tu celular.</p>
+            <p>Armamos la tienda y la ves avanzar en un link de prueba, desde tu celular.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">4</span>
@@ -389,7 +327,7 @@
           <li class="step reveal">
             <span class="step__num">5</span>
             <h3>Publicación</h3>
-            <p>La publicamos con tu dominio y te mostramos cómo sacarle provecho.</p>
+            <p>La publicamos con tu dominio y te enseñamos a manejarla con la capacitación en video.</p>
           </li>
         </ol>
       </div>
@@ -425,34 +363,59 @@
 
         <div class="faq">
           <details name="faq" open>
-            <summary>¿Cuánto cuesta una página web?</summary>
-            <p>Depende de lo que necesites: no es lo mismo una landing que una tienda online o un catálogo de propiedades. Después de una charla te pasamos un presupuesto cerrado, sin sorpresas.</p>
+            <summary>¿Qué plan me conviene?</summary>
+            <p>Si hoy vendés solo por Instagram o WhatsApp, empezá por la Esencial. Si ya vendés y se te escapan clientes, o querés hacer publicidad, la Growth. Si ya vendés bien y no das abasto con los mensajes, la Automática. Si dudás, contanos cómo vendés hoy y te recomendamos uno.</p>
           </details>
           <details name="faq">
-            <summary>¿Cuánto tarda en estar lista?</summary>
-            <p>Una tienda online en Tiendanube, unas 2 semanas. Una landing, 1 semana. Un sitio con catálogo (propiedades, autos, productos), de 3 a 4 semanas. Los plazos corren desde que tenemos los textos, las fotos y el logo.</p>
+            <summary>Ya tengo una tienda que no vende, ¿la pueden arreglar?</summary>
+            <p>Sí. Cualquiera de los tres planes sirve para rediseñar una tienda que ya tenés en Tiendanube, Shopify o WooCommerce: mejoramos el diseño, las fichas y la compra para que por fin venda.</p>
           </details>
           <details name="faq">
-            <summary>¿Qué diferencia hay entre una landing y una tienda online?</summary>
-            <p>La landing busca que te contacten: muestra lo que hacés y lleva al cliente a escribirte o pedir un turno. La tienda online vende directamente, con carrito, pagos y envíos.</p>
+            <summary>¿La tienda es mía?</summary>
+            <p>Sí, siempre. Queda a tu nombre aunque no contrates el mantenimiento o canceles la mensualidad.</p>
           </details>
           <details name="faq">
-            <summary>Ya tengo Instagram, ¿me sirve una página?</summary>
-            <p>Sí. Instagram es ideal para mostrarte, pero la página es tuya: aparece en Google, ordena toda tu información y lleva cada visita a una consulta concreta.</p>
+            <summary>¿Qué pasa si cancelo la mensualidad?</summary>
+            <p>En la Growth, tu tienda sigue funcionando, pero se apagan el seguimiento automático y el mantenimiento. En la Automática, además, la IA deja de responder, porque es un servicio que está prendido todo el día.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Trabajan con mi país?</summary>
+            <p>Sí. Trabajamos con negocios de toda Latinoamérica, por videollamada y WhatsApp.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cómo les pago?</summary>
+            <p>Con Mercado Pago, Payoneer, Wise o Binance, desde cualquier país.</p>
+          </details>
+          <details name="faq">
+            <summary>¿En qué plataforma armamos la tienda?</summary>
+            <p>Tiendanube, Shopify o WooCommerce. Si ya usás una, seguimos con esa. Si empezás de cero, te ayudamos a elegir.</p>
+          </details>
+          <details name="faq">
+            <summary>¿La IA va a responder cualquier cosa?</summary>
+            <p>No. La entrenamos con tus productos, tus precios y tu forma de hablar, y responde lo que un cliente necesita para comprar: precios, stock, envíos y formas de pago. Si le hacen una pregunta complicada, te pasa la conversación con todo el contexto.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Me aseguran ventas? ¿Hacen la publicidad?</summary>
+            <p>No vendemos publicidad ni prometemos ventas: hacemos la tienda. Lo que sí hacemos en la Growth y la Automática es dejarla lista para anunciar (píxel de Meta y TikTok, catálogo y eventos de compra), para que lo que invierta quien maneje tus anuncios no se pierda.</p>
           </details>
           <details name="faq">
             <summary>¿Qué necesito tener para empezar?</summary>
-            <p>Tu logo, algunas fotos y la información de tu negocio. Si te falta algo, te ayudamos a armarlo.</p>
-          </details>
-          <details name="faq">
-            <summary>¿Tengo que comprar dominio y hosting?</summary>
-            <p>Te asesoramos para registrar tu dominio (.com.ar o .com) a tu nombre y nos encargamos de publicar la página.</p>
-          </details>
-          <details name="faq">
-            <summary>¿Trabajan solo en Mendoza?</summary>
-            <p>Estamos en Mendoza y trabajamos con negocios de Mendoza y todo el país, por videollamada y WhatsApp.</p>
+            <p>Tus productos con fotos y precios, tu logo y saber cómo cobrás y enviás hoy. Si te falta algo, lo vemos juntos en la primera charla.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== MEDIOS DE PAGO ===== -->
+    <section class="payments" aria-labelledby="pagos-title">
+      <div class="container payments__inner reveal">
+        <p class="payments__label" id="pagos-title">Nos pagás con</p>
+        <ul class="logos logos--payments">
+          <li><img src="images/logos/mercadopago.svg" alt="" width="24" height="24" /><span>Mercado Pago</span></li>
+          <li><img src="images/logos/payoneer.svg" alt="" width="24" height="24" /><span>Payoneer</span></li>
+          <li><img src="images/logos/wise.svg" alt="" width="24" height="24" /><span>Wise</span></li>
+          <li><img src="images/logos/binance.svg" alt="" width="24" height="24" /><span>Binance</span></li>
+        </ul>
       </div>
     </section>
 
@@ -461,10 +424,10 @@
       <div class="container contact">
         <div class="contact__info reveal">
           <p class="eyebrow">Contacto</p>
-          <h2 class="section__title">Contanos sobre tu negocio</h2>
+          <h2 class="section__title">Contanos cómo vendés hoy</h2>
           <p class="section__lead">
             Completá el formulario y se abre WhatsApp con tu mensaje listo para enviar.
-            Te respondemos a la brevedad.
+            Te respondemos y te recomendamos el plan que te conviene.
           </p>
 
           <ul class="contact__list">
@@ -498,38 +461,70 @@
           </div>
           <div class="form__grid">
             <div class="form__row">
-              <label for="f-rubro">Rubro</label>
-              <select id="f-rubro" name="rubro">
-                <option value="">Elegí una opción</option>
-                <option>Gastronomía</option>
-                <option>Inmobiliaria</option>
-                <option>Concesionaria</option>
-                <option>Estudio jurídico</option>
-                <option>Estudio contable</option>
-                <option>Comercio / tienda</option>
-                <option>Indumentaria</option>
-                <option>Ferretería / corralón</option>
-                <option>Almacén / dietética</option>
-                <option>Belleza / estética</option>
-                <option>Mascotas</option>
+              <label for="f-pais">País</label>
+              <select id="f-pais" name="pais">
+                <option value="">Elegí tu país</option>
+                <option>Argentina</option>
+                <option>Bolivia</option>
+                <option>Chile</option>
+                <option>Colombia</option>
+                <option>Costa Rica</option>
+                <option>Ecuador</option>
+                <option>El Salvador</option>
+                <option>Guatemala</option>
+                <option>Honduras</option>
+                <option>México</option>
+                <option>Nicaragua</option>
+                <option>Panamá</option>
+                <option>Paraguay</option>
+                <option>Perú</option>
+                <option>Puerto Rico</option>
+                <option>República Dominicana</option>
+                <option>Uruguay</option>
+                <option>Venezuela</option>
                 <option>Otro</option>
               </select>
             </div>
             <div class="form__row">
-              <label for="f-servicio">¿Qué necesitás?</label>
+              <label for="f-rubro">¿Qué vendés?</label>
+              <select id="f-rubro" name="rubro">
+                <option value="">Elegí una opción</option>
+                <option>Ropa / indumentaria</option>
+                <option>Joyería / accesorios</option>
+                <option>Cosmética / cuidado de la piel</option>
+                <option>Hogar / deco / velas</option>
+                <option>Calzado</option>
+                <option>Muebles</option>
+                <option>Suplementos</option>
+                <option>Comida</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__grid">
+            <div class="form__row">
+              <label for="f-situacion">¿Cómo vendés hoy?</label>
+              <select id="f-situacion" name="situacion">
+                <option value="">Elegí una opción</option>
+                <option>Por Instagram / WhatsApp, sin tienda</option>
+                <option>Tengo tienda online pero no vende</option>
+                <option>Tengo local y vendo por DM</option>
+                <option>Todavía no vendo</option>
+              </select>
+            </div>
+            <div class="form__row">
+              <label for="f-servicio">Plan que te interesa</label>
               <select id="f-servicio" name="servicio">
                 <option value="">Elegí una opción</option>
-                <option>Tienda online</option>
-                <option>Página web</option>
-                <option>Automatizaciones</option>
-                <option>Publicidad en Meta Ads</option>
-                <option>CRM</option>
+                <option>Tienda Esencial</option>
+                <option>Tienda Growth</option>
+                <option>Tienda Automática</option>
                 <option>No sé todavía</option>
               </select>
             </div>
           </div>
           <div class="form__row">
-            <label for="f-mensaje">Contanos un poco más <span>(opcional)</span></label>
+            <label for="f-mensaje">¿Qué te gustaría resolver? <span>(opcional)</span></label>
             <textarea id="f-mensaje" name="mensaje" rows="4"></textarea>
           </div>
           <p class="form__error" id="form-error" role="alert" hidden>Escribí tu nombre para continuar.</p>
@@ -543,18 +538,18 @@
     <div class="container site-footer__inner">
       <div>
         <p class="site-footer__brand"><img src="images/brand/zapien-wordmark-paper.png" alt="Zapien" width="716" height="125" loading="lazy" /></p>
-        <p>Desarrollo para negocios que quieren vender.</p>
+        <p>Tiendas online que venden solas.</p>
       </div>
       <nav aria-label="Pie de página">
         <ul class="site-footer__links">
-          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#planes">Planes</a></li>
           <li><a href="#proceso">Cómo trabajamos</a></li>
           <li><a href="#preguntas">Preguntas</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
     </div>
-    <p class="container site-footer__copy">© <span id="year"></span> Zapien · Mendoza, Argentina · <a href="https://instagram.com/zapien.digital" target="_blank" rel="noopener">@zapien.digital</a></p>
+    <p class="container site-footer__copy">© <span id="year"></span> Zapien · <a href="https://instagram.com/zapien.digital" target="_blank" rel="noopener">@zapien.digital</a></p>
   </footer>
 
   <a class="wa-float" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20hacerles%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
