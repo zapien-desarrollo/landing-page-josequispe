@@ -392,30 +392,24 @@
   }
 
   /* ---------- Precios según el país ----------
-     En Argentina, pesos con cuotas sin interés (cuántas, lo dice data-cuotas-n de cada plan); en el resto, dólares.
-     El país lo da /api/pais (Vercel), según desde dónde se conecta la visita: no hay forma de cambiarlo a mano. */
-  const PRECIOS = {
-    USD: { tienda: 450, clientes: 650, ia: 2500, mant: 29, 'mes-clientes': 97, 'mes-ia': 197 },
-    ARS: { tienda: 450000, clientes: 650000, ia: 1600000, mant: 29000, 'mes-clientes': 67000, 'mes-ia': 119000 },
-  };
-  const plansEl = document.querySelector('.plans');
-  if (plansEl) {
-    const pesos = (n) => '$' + Math.round(n).toLocaleString('es-AR');
-    const setMoneda = (m) => {
-      const p = PRECIOS[m];
-      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = pesos(p[el.dataset.precio]); });
-      document.querySelectorAll('[data-moneda]').forEach((el) => { el.textContent = m; });
+     El HTML trae los dólares. /api/precios responde con la moneda y los precios del país de la visita
+     (en Argentina, pesos con cuotas sin interés: cuántas, lo dice data-cuotas-n de cada plan).
+     Los precios en pesos solo los manda el servidor a quien entra desde Argentina. */
+  if (document.querySelector('.plans')) {
+    const monto = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+    fetch('/api/precios').then((r) => r.json()).then(({ moneda, precios }) => {
+      if (moneda !== 'ARS' || !precios) return;
+      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = monto(precios[el.dataset.precio]); });
+      document.querySelectorAll('[data-moneda]').forEach((el) => { el.textContent = 'ARS'; });
       document.querySelectorAll('[data-cuotas]').forEach((el) => {
-        el.hidden = m !== 'ARS';
         const n = Number(el.dataset.cuotasN);
-        el.textContent = `Hasta ${n} cuotas sin interés de ${pesos(p[el.dataset.cuotas] / n)}`;
+        el.textContent = `Hasta ${n} cuotas sin interés de ${monto(precios[el.dataset.cuotas] / n)}`;
+        el.hidden = false;
       });
       document.querySelectorAll('[data-wa-plan]').forEach((a) => {
-        const texto = `Hola Zapien, me interesa el plan ${a.dataset.waPlan}${m === 'ARS' ? ' (precio en pesos)' : ''}.`;
-        a.href = 'https://wa.me/5491164112313?text=' + encodeURIComponent(texto);
+        a.href = 'https://wa.me/5491164112313?text=' + encodeURIComponent(`Hola Zapien, me interesa el plan ${a.dataset.waPlan} (precio en pesos).`);
       });
-      plansEl.classList.toggle('is-ars', m === 'ARS');
-    };
-    fetch('/api/pais').then((r) => r.json()).then(({ pais }) => { if (pais === 'AR') setMoneda('ARS'); }).catch(() => {});
+      document.querySelector('.plans').classList.add('is-ars');
+    }).catch(() => {});
   }
 })();
