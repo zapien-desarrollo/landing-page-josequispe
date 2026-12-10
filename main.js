@@ -175,6 +175,13 @@
       msg: '"No sé su talle de anillo" "Apoyá uno que use sobre la guía y elegí el círculo. Si no le queda, el cambio es gratis."',
       link: 'https://landing-page-joyeria-zapien.vercel.app',
     },
+    {
+      label: 'Cedrón',
+      url: 'landing-page-perfumeria.vercel.app',
+      msgLabel: 'Asistente 24 hs · 23:12',
+      msg: '"Busco uno para la noche" "Te recomiendo Cuero de Ñandubay: tabaco, cedro y cuero. Probalo primero en decant de 5 ml."',
+      link: 'https://landing-page-perfumeria.vercel.app',
+    },
   ];
   const showcase = document.querySelector('.showcase');
   if (showcase) {
