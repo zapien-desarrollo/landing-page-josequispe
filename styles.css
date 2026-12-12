@@ -207,6 +207,11 @@ p { margin: 0; }
 .nav__link:hover::after,
 .nav__link.is-active::after { transform: scaleX(1); }
 
+/* Acceso a la plataforma de clientes: al lado de "Quiero mi tienda", más pegado que el resto del menú. */
+.nav__menu .nav__cta--clientes { margin-right: -16px; }
+.nav__link,
+.nav__cta .btn { white-space: nowrap; }
+
 .nav__toggle {
   display: none;
   background: none;
@@ -1148,21 +1153,20 @@ p { margin: 0; }
 /* =========================================================
    Responsive
    ========================================================= */
+@media (max-width: 1180px) {
+  .nav__menu { gap: 18px; }
+  .nav__menu .nav__cta--clientes { margin-right: -8px; }
+}
+
 @media (max-width: 1080px) {
-  .nav__menu { gap: 20px; }
+  .nav__menu { gap: 14px; }
+  .nav__link { letter-spacing: 0.06em; }
   .steps { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
   .steps::before { display: none; }
 }
 
-@media (max-width: 940px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .hero__visual { max-width: 520px; width: 100%; margin-inline: auto; }
-  .plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
-  .plan__tagline, .plan__ideal { min-height: 0; }
-  .faq-layout,
-  .contact { grid-template-columns: 1fr; }
-  .faq-layout .section__head { position: static; }
-
+/* El menú pasa a hamburguesa antes que el resto del sitio: con "Acceso clientes" no entra en una línea. */
+@media (max-width: 1040px) {
   .nav__toggle { display: flex; }
   .nav__menu {
     position: absolute;
@@ -1182,6 +1186,18 @@ p { margin: 0; }
   .nav__menu li { padding: 12px 0; border-bottom: 1px solid var(--color-linea); }
   .nav__menu .nav__cta { border-bottom: 0; padding-top: 18px; }
   .nav__cta .btn { width: 100%; }
+  .nav__menu .nav__cta--clientes { margin-right: 0; }
+  .nav__menu .nav__cta--clientes + .nav__cta { padding-top: 10px; }
+}
+
+@media (max-width: 940px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__visual { max-width: 520px; width: 100%; margin-inline: auto; }
+  .plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .plan__tagline, .plan__ideal { min-height: 0; }
+  .faq-layout,
+  .contact { grid-template-columns: 1fr; }
+  .faq-layout .section__head { position: static; }
 }
 
 @media (max-width: 640px) {
