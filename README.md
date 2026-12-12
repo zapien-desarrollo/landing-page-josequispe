@@ -51,6 +51,9 @@ como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
 
 ## Secciones
 
+- [x] Menú: secciones, **Acceso clientes** (lleva al login de la plataforma de clientes,
+  https://plataforma-clientes-fawn.vercel.app/ingresar) y "Quiero mi tienda". Debajo de 1040 px
+  pasa a hamburguesa.
 - [x] Hero: "Para hacer crecer tu negocio" / "Hacemos tiendas online que venden." / "Hechas a la
   medida de tu negocio…", con logos de Tiendanube, Shopify y WooCommerce y vitrina rotativa de
   las 5 demos (Coirón, Nácar, Cedrón, Batista y Cumbre)
