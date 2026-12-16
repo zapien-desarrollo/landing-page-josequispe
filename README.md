@@ -37,7 +37,7 @@ No hay botón para cambiar de moneda: la decide solo el país. Para cambiar un p
 | Plan | Argentina | Resto |
 |---|---|---|
 | Tienda | $450.000 ARS, pago único (mantenimiento opcional $29.000/mes) | $450 USD (mantenimiento $29/mes) |
-| Tienda + Clientes | $650.000 ARS + $67.000/mes | $650 USD + $97/mes |
+| Tienda + Clientes | $650.000 ARS + $45.000/mes | $650 USD + $49/mes |
 | Tienda + Clientes + IA | $1.600.000 ARS + $119.000/mes | $2.500 USD + $197/mes |
 
 ## Branding
