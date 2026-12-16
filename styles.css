@@ -537,6 +537,7 @@ p { margin: 0; }
 .section__head--left { margin-inline: 0; text-align: left; }
 
 .section__title {
+  text-wrap: balance;
   font-family: var(--font-titulo);
   font-weight: 700;
   font-size: clamp(1.75rem, 3.4vw, 2.6rem);
