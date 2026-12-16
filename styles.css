@@ -347,29 +347,9 @@ p { margin: 0; }
   box-shadow: var(--shadow-offset);
   overflow: hidden;
   border: 1px solid var(--color-tinta);
+  transition: transform 1.15s var(--ease);
 }
-.browser__bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: var(--color-fondo-suave);
-  border-bottom: 1px solid var(--color-linea);
-}
-.browser__bar > span {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--color-linea);
-}
-.browser__url {
-  margin-left: 10px;
-  flex: 1;
-  padding: 3px 12px;
-  border-radius: var(--radius);
-  background: var(--color-superficie);
-  font-size: 0.72rem;
-  color: var(--color-gris);
-}
+.showcase.mira-pc .browser { transform: scale(1.06); }
 .browser__screen,
 .phone__screen {
   position: relative;
@@ -378,7 +358,7 @@ p { margin: 0; }
 }
 .browser__screen { aspect-ratio: 12 / 7; }
 .browser__screen img,
-.phone__screen img {
+.phone__page {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -390,7 +370,53 @@ p { margin: 0; }
   transition: opacity 0.8s var(--ease), transform 1.2s var(--ease);
 }
 .browser__screen img.is-active,
-.phone__screen img.is-active { opacity: 1; transform: none; }
+.phone__page.is-active { opacity: 1; transform: none; }
+/* La captura larga se desliza adentro del teléfono (main.js); el encabezado de la tienda queda fijo arriba */
+.phone__page img { display: block; width: 100%; height: auto; will-change: transform; }
+.phone__page .phone__bar { position: absolute; top: 0; left: 0; visibility: hidden; }
+.phone__page .phone__bar.is-on { visibility: visible; }
+
+/* Comparador de antes y después: --corte es la posición de la barra */
+.browser__screen { --corte: 38%; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.browser__screen img { -webkit-user-drag: none; pointer-events: none; }
+.comparador__antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.comparador__barra {
+  position: absolute;
+  top: 0; bottom: 0; left: var(--corte);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--color-dorado);
+  pointer-events: none;
+}
+.comparador__tirador {
+  position: absolute;
+  top: 50%; left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border: 3px solid var(--color-dorado);
+  border-radius: 50%;
+  background: var(--color-oscuro);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s var(--ease);
+}
+.comparador__tirador svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.browser__screen.is-dragging .comparador__tirador { transform: translate(-50%, -50%) scale(1.12); }
+.comparador__label {
+  position: absolute;
+  bottom: 12px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(20, 22, 28, 0.38);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+.comparador__label--antes { right: 8px; }
+.comparador__label--despues { left: 8px; }
+/* El control real es un rango: no se ve, pero se maneja con las flechas del teclado */
+.comparador__rango { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.browser__screen:has(.comparador__rango:focus-visible) .comparador__tirador { outline: 3px solid var(--color-tinta); outline-offset: 3px; }
 
 .phone {
   position: absolute;
@@ -400,49 +426,23 @@ p { margin: 0; }
   padding: 7px;
   border-radius: 28px;
   background: var(--color-oscuro);
+  box-shadow: 0 10px 18px rgba(20, 22, 28, 0);
+  transform: perspective(900px);
+  transition: transform 1.15s var(--ease), box-shadow 1.15s var(--ease);
+}
+/* Los dos parecen flotar (main.js): crece el que se está mirando, y el teléfono se corre y gira para dejar ver la PC */
+.showcase.mira-pc .phone {
+  transform: perspective(900px) translateX(var(--corrida, 40%)) rotateY(-22deg);
+  box-shadow: 0 18px 30px rgba(20, 22, 28, 0.22);
+}
+.showcase.mira-telefono .phone {
+  transform: perspective(900px) scale(1.12);
+  box-shadow: 0 24px 40px rgba(20, 22, 28, 0.3);
 }
 .phone__screen {
   aspect-ratio: 1 / 2;
   border-radius: 22px;
 }
-
-.float-card {
-  position: absolute;
-  background: var(--color-superficie);
-  border-radius: var(--radius);
-  border: 1px solid var(--color-tinta);
-  box-shadow: 4px 4px 0 0 var(--color-tinta);
-  padding: 14px 16px;
-  font-size: 0.8rem;
-  animation: float 6s ease-in-out infinite;
-}
-.float-card--chat {
-  left: -28px;
-  bottom: 8px;
-  max-width: 260px;
-}
-.float-card__label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-gris);
-  margin-bottom: 8px;
-}
-.float-card__label svg { width: 14px; height: 14px; fill: var(--color-whatsapp); }
-.float-card--chat .float-card__label svg { fill: none; stroke: var(--color-tinta); stroke-width: 2; }
-.float-card__msg {
-  background: #e7f8ec;
-  border-radius: var(--radius);
-  padding: 8px 10px;
-  color: var(--color-tinta);
-  line-height: 1.45;
-  transition: opacity 0.3s;
-}
-.float-card__msg.is-changing { opacity: 0; }
 
 .showcase__caption {
   display: flex;
@@ -467,11 +467,6 @@ p { margin: 0; }
   transition: width 0.3s var(--ease), background 0.3s;
 }
 .showcase__dots button.is-active { width: 24px; background: var(--color-dorado); }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
 
 /* Animación de entrada del hero */
 .load-in {
@@ -1205,9 +1200,8 @@ p { margin: 0; }
   .form__grid { grid-template-columns: 1fr; }
   .hero__actions .btn { flex: 1 1 100%; }
   .showcase { padding-right: 18px; }
-  .float-card--chat { left: 0; bottom: 0; max-width: 180px; padding: 8px; }
-  .float-card__label { display: none; }
-  .float-card__msg { font-size: 0.74rem; }
+  .comparador__tirador { width: 38px; height: 38px; }
+  .comparador__label { bottom: 6px; padding: 0 4px; font-size: 0.6rem; }
   .phone { border-radius: 20px; padding: 5px; }
   .phone__screen { border-radius: 16px; }
   .demos__track { mask-image: none; }

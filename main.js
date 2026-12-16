@@ -156,62 +156,42 @@
   const DEMOS = [
     {
       label: 'Coirón',
-      url: 'landing-page-tienda-deportiva.vercel.app',
-      msgLabel: 'Asistente 24 hs · 23:47',
-      msg: '"¿Qué número llevo para trail?" "Medio más que el tuyo: en las bajadas el pie va para adelante."',
       link: 'https://landing-page-tienda-deportiva.vercel.app',
     },
     {
       label: 'Nácar',
-      url: 'landing-page-joyeria-zapien.vercel.app',
-      msgLabel: 'Asistente 24 hs · 22:31',
-      msg: '"No sé su talle de anillo" "Apoyá uno que use sobre la guía y elegí el círculo. Si no le queda, el cambio es gratis."',
       link: 'https://landing-page-joyeria-zapien.vercel.app',
     },
     {
       label: 'Cedrón',
-      url: 'landing-page-perfumeria.vercel.app',
-      msgLabel: 'Asistente 24 hs · 23:12',
-      msg: '"Busco uno para la noche" "Te recomiendo Cuero de Ñandubay: tabaco, cedro y cuero. Probalo primero en decant de 5 ml."',
       link: 'https://landing-page-perfumeria.vercel.app',
     },
     {
       label: 'Batista',
-      url: 'landing-page-ropa.vercel.app',
-      msgLabel: 'Asistente 24 hs · 21:47',
-      msg: '"Mido 94 de busto, ¿qué talle soy?" "Sos talle M. Si tu cadera es más grande, fijate con el buscador de talle."',
       link: 'https://landing-page-ropa.vercel.app',
     },
     {
       label: 'Cumbre',
-      url: 'landing-page-camping.vercel.app',
-      msgLabel: 'Asistente 24 hs · 23:58',
-      msg: '"¿Qué bolsa llevo para 0 °C?" "La Tupungato: confort 0 °C. Sumale un aislante, sin él el frío del suelo pasa igual."',
       link: 'https://landing-page-camping.vercel.app',
     },
   ];
   const showcase = document.querySelector('.showcase');
   if (showcase) {
-    const screens = [...showcase.querySelectorAll('.browser__screen img')];
-    const phones = [...showcase.querySelectorAll('.phone__screen img')];
+    const screens = [...showcase.querySelectorAll('.browser__screen > img')];
+    const antesImgs = [...showcase.querySelectorAll('.comparador__antes img')];
+    const phones = [...showcase.querySelectorAll('.phone__page')];
     const dots = [...document.querySelectorAll('.showcase__dots button')];
-    const url = document.getElementById('showcase-url');
-    const msg = document.getElementById('showcase-msg');
-    const msgLabel = document.getElementById('showcase-msg-label');
     const label = document.getElementById('showcase-label');
     const link = document.getElementById('showcase-link');
     let current = 0;
-    let timer;
-    let msgTimer;
 
     const show = (i) => {
       current = i;
-      [screens, phones].forEach((imgs) => imgs.forEach((img, j) => img.classList.toggle('is-active', j === i)));
+      [screens, antesImgs, phones].forEach((imgs) => imgs.forEach((img, j) => img.classList.toggle('is-active', j === i)));
       dots.forEach((d, j) => {
         d.classList.toggle('is-active', j === i);
         d.setAttribute('aria-pressed', String(j === i));
       });
-      url.textContent = DEMOS[i].url;
       label.textContent = DEMOS[i].label;
       // Un link interno (#...) baja a esa sección; uno externo abre el sitio en otra pestaña
       link.href = DEMOS[i].link;
@@ -219,24 +199,192 @@
       link.target = externo ? '_blank' : '';
       link.rel = externo ? 'noopener' : '';
       link.textContent = externo ? 'Ver demo' : 'Ver ejemplo';
-      msg.classList.add('is-changing');
-      clearTimeout(msgTimer);
-      msgTimer = setTimeout(() => {
-        msgLabel.textContent = DEMOS[i].msgLabel;
-        msg.textContent = DEMOS[i].msg;
-        msg.classList.remove('is-changing');
-      }, 300);
     };
 
-    // Rota sola si hay más de una demo, salvo que el usuario prefiera menos movimiento
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = () => {
-      if (reduce || DEMOS.length < 2) return;
-      clearInterval(timer);
-      timer = setInterval(() => show((current + 1) % DEMOS.length), 5000);
+    /* Antes y después: la barra sigue al dedo o al mouse. Se puede agarrar desde cualquier punto de la captura */
+    const comparador = document.getElementById('comparador');
+    const rango = comparador.querySelector('.comparador__rango');
+    const CENTRO = 38; // el medio de lo que se ve: el teléfono tapa el costado derecho
+    let agarrada = false;
+    let inicio = null; // dónde se apoyó el dedo, hasta saber si desliza la barra o baja la página
+    let ultimoUso = -Infinity;
+    const comparando = () => agarrada || performance.now() - ultimoUso < 4000;
+    const cortar = (pct) => {
+      const v = Math.max(0, Math.min(100, pct));
+      comparador.style.setProperty('--corte', `${v}%`);
+      rango.value = v;
+      rango.setAttribute('aria-valuetext', `${Math.round(v)}% antes, ${Math.round(100 - v)}% después`);
     };
-    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-    start();
+    const seguir = (e) => {
+      const r = comparador.getBoundingClientRect();
+      cortar(((e.clientX - r.left) / r.width) * 100);
+      usar();
+    };
+    const usar = () => { ultimoUso = performance.now(); };
+    const soltar = () => { if (!agarrada) return; agarrada = false; ultimoUso = performance.now(); comparador.classList.remove('is-dragging'); };
+    comparador.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      agarrada = true;
+      comparador.setPointerCapture(e.pointerId);
+      comparador.classList.add('is-dragging');
+      // Con el dedo se espera al movimiento: puede estar bajando la página
+      inicio = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY };
+      if (!inicio) seguir(e); else usar();
+    });
+    comparador.addEventListener('pointermove', (e) => {
+      if (!agarrada) return;
+      if (inicio) {
+        const dx = Math.abs(e.clientX - inicio.x);
+        if (dx < 6 || dx < Math.abs(e.clientY - inicio.y)) return;
+        inicio = null;
+      }
+      seguir(e);
+    });
+    comparador.addEventListener('pointerup', (e) => { if (agarrada) seguir(e); soltar(); });
+    comparador.addEventListener('pointercancel', soltar);
+    rango.addEventListener('input', () => { usar(); cortar(+rango.value); });
+
+    cortar(CENTRO);
+
+    /* El teléfono se aparta cuando alguien se acerca a la PC y crece cuando se acercan a él */
+    const telefono = showcase.querySelector('.phone');
+    const CERCA = 28; // píxeles alrededor de cada uno que ya cuentan como acercarse
+    let mirando = '';
+    let pendiente = null;
+    let relojMirar = 0;
+    const mirar = (que, demora = 0) => {
+      if (que === pendiente) return;
+      clearTimeout(relojMirar);
+      pendiente = null;
+      if (que === mirando) return;
+      pendiente = que;
+      relojMirar = setTimeout(() => {
+        pendiente = null;
+        mirando = que;
+        showcase.classList.toggle('mira-pc', que === 'pc');
+        showcase.classList.toggle('mira-telefono', que === 'telefono');
+      }, demora);
+    };
+    // Se mide con la posición de reposo y no con la animada: si no, el teléfono iría y vendría bajo el mouse
+    let c = 0; // cuánto se corre: hasta donde haya lugar, para que no lo corte el borde de la pantalla
+    const ubicar = () => {
+      const ancho = telefono.offsetWidth;
+      const lugar = document.documentElement.clientWidth - showcase.getBoundingClientRect().right;
+      c = Math.min(ancho * 0.42, Math.max(ancho * 0.2, lugar));
+      showcase.style.setProperty('--corrida', `${c}px`);
+    };
+    const acercarse = (e) => {
+      if (e.pointerType === 'touch') return;
+      if (agarrada) { mirar('pc'); return; }
+      const caja = showcase.getBoundingClientRect();
+      const x = e.clientX - caja.left;
+      const y = e.clientY - caja.top;
+      const dentro = (el, margen, izq = 0, der = 0) => x > el.offsetLeft + izq - margen && x < el.offsetLeft + el.offsetWidth + der + margen
+        && y > el.offsetTop - margen && y < el.offsetTop + el.offsetHeight + margen;
+      const enTelefono = mirando === 'pc' ? dentro(telefono, 0, c, c) : dentro(telefono, 12, 0, mirando ? c : 0);
+      if (enTelefono) mirar('telefono');
+      else if (dentro(comparador.parentElement, CERCA)) mirar('pc');
+      else mirar('', 200);
+    };
+    ubicar();
+    addEventListener('resize', ubicar);
+    addEventListener('pointermove', acercarse, { passive: true });
+    document.documentElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !agarrada) mirar('', 200); });
+    // En pantallas táctiles no hay "acercarse": responde al toque y vuelve solo
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      if (telefono.contains(e.target)) { mirar('telefono'); return; }
+      if (!comparador.contains(e.target)) mirar('');
+    }, { passive: true });
+    comparador.addEventListener('pointermove', (e) => { if (agarrada && !inicio && e.pointerType === 'touch') mirar('pc'); });
+    ['pointerup', 'pointercancel'].forEach((ev) => comparador.addEventListener(ev, (e) => {
+      if (e.pointerType === 'touch') { if (mirando === 'pc') mirar('', 1400); } else acercarse(e);
+    }));
+    rango.addEventListener('focus', () => { if (rango.matches(':focus-visible')) mirar('pc'); });
+    rango.addEventListener('blur', () => mirar(''));
+
+    // Las capturas largas pesan: cada una se carga un turno antes de mostrarse
+    const cargar = (i) => [antesImgs[i], ...phones[i].children].filter((img) => img.dataset.src).forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+
+    // Recorrido del teléfono: se desliza como con el dedo (arranque corto, impulso y frenado)
+    // y encadena una deslizada con otra casi sin detenerse. Cada demo dura unos 13 segundos.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ARRASTRE = 0.18; // segundos con el dedo apoyado
+    const RECORRIDO = 11.2; // segundos de scroll por demo, repartidos entre sus paradas
+    const azar = (a, b) => a + Math.random() * (b - a);
+    let y = 0;       // posición, en píxeles de la captura
+    let tramo = null; // { desde, hasta, dura, t }
+    let espera = 0;
+    let paso = 0;
+    let frame = 0;
+    let antes = 0;
+    let visible = true;
+
+    const mover = () => {
+      const page = phones[current];
+      const [img, barra] = page.children;
+      const escala = page.clientWidth / 390;
+      img.style.transform = `translate3d(0, ${-y * escala}px, 0)`;
+      barra.classList.toggle('is-on', y > +page.dataset.barra);
+    };
+    const avance = ({ t, dura }) => {
+      if (t < ARRASTRE) return 0.2 * (t / ARRASTRE) ** 2;
+      const k = 1.9; // sigue con la misma velocidad que traía el dedo y se va frenando
+      const fin = 1 - Math.exp(-k * (dura - ARRASTRE));
+      return 0.2 + 0.8 * (1 - Math.exp(-k * (t - ARRASTRE))) / fin;
+    };
+    const tick = (ahora) => {
+      frame = requestAnimationFrame(tick);
+      const dt = Math.min((ahora - antes) / 1000, 0.05);
+      antes = ahora;
+      const page = phones[current];
+      if (!page.firstElementChild.naturalWidth) return; // todavía se está cargando
+      if (tramo) {
+        tramo.t = Math.min(tramo.t + dt, tramo.dura);
+        y = tramo.desde + (tramo.hasta - tramo.desde) * avance(tramo);
+        mover();
+        if (tramo.t < tramo.dura) return;
+        tramo = null;
+        // Solo se detiene al llegar al final, antes de pasar a la otra demo
+        espera = paso >= page.dataset.paradas.split(',').length ? 0.7 : 0;
+        return;
+      }
+      espera -= dt;
+      if (espera > 0) return;
+      const paradas = page.dataset.paradas.split(',').map(Number);
+      if (paso >= paradas.length) {
+        if (comparando()) return; // no se cambia de demo mientras alguien mueve la barra
+        mostrar((current + 1) % DEMOS.length);
+        return;
+      }
+      const hasta = paradas[paso++];
+      tramo = { desde: y, hasta, dura: (RECORRIDO / paradas.length) * azar(0.92, 1.08), t: 0 };
+    };
+    const mostrar = (i) => {
+      cargar(i);
+      show(i);
+      y = 0;
+      paso = 0;
+      tramo = null;
+      espera = 1.1;
+      mover();
+      if (!reduce) cargar((i + 1) % DEMOS.length);
+    };
+    // Se frena si la vitrina no está a la vista, y no se mueve si la persona prefiere menos movimiento
+    const andar = () => {
+      cancelAnimationFrame(frame);
+      if (reduce || !visible) return;
+      antes = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => mostrar(i)));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; andar(); }).observe(showcase);
+    addEventListener('resize', mover);
+    addEventListener('load', () => { if (!reduce) cargar(1); });
+    espera = 1.1;
   }
 
   /* ---------- Carrusel de ejemplos en cilindro ---------- */

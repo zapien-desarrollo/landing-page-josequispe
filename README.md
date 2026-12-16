@@ -71,7 +71,19 @@ como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
 
 ## Sumar una demo
 
-Captura de escritorio (1200×700) y de celular (390×780) en `images/`, una imagen en
-`.browser__screen` y otra en `.phone__screen`, un botón en `.showcase__dots` y una entrada en
-`DEMOS` de `main.js`, en el mismo orden. Para el carrusel de Ejemplos, una card `.demo` y su
+En `images/`, con el nombre `demo-tienda-<rubro>`:
+
+- `.webp`: captura de escritorio (1200×700), el "después".
+- `-antes.webp`: la misma captura con el diseño desprolijo. Sale de la rama `antes` del repo de cada demo.
+- `-movil.webp`: captura larga de celular (390 px de ancho, unos 4000 de alto), sin el encabezado fijo.
+- `-barra.webp`: solo el encabezado de la tienda en celular (390 px de ancho).
+
+Después, siempre en el mismo orden:
+
+1. En `.browser__screen`, la imagen del después, y en `.comparador__antes`, la del antes.
+2. En `.phone__screen`, un `.phone__page` con `data-paradas` (dónde frena el scroll) y `data-barra`
+   (dónde empieza el encabezado), en píxeles de la captura.
+3. Un botón en `.showcase__dots` y una entrada en `DEMOS` de `main.js`.
+
+Para el carrusel de Ejemplos, una card `.demo` y su
 botón en `.demos__dots`.

@@ -97,39 +97,57 @@
         </div>
 
         <div class="hero__visual load-in">
-          <!-- Vitrina rotativa: para sumar una demo, agregar su captura en .browser__screen y .phone__screen,
+          <!-- Vitrina rotativa: para sumar una demo, agregar sus capturas en .browser__screen (la de antes y la de después) y su captura larga en .phone__screen,
+               con las paradas del scroll (data-paradas) y dónde empieza su encabezado (data-barra), en píxeles de la captura;
                un botón en .showcase__dots y una entrada en DEMOS (main.js), en el mismo orden -->
-          <div class="showcase" aria-hidden="true">
+          <div class="showcase">
             <div class="browser">
-              <div class="browser__bar">
-                <span></span><span></span><span></span>
-                <p class="browser__url" id="showcase-url">landing-page-tienda-deportiva.vercel.app</p>
-              </div>
-              <div class="browser__screen">
+              <!-- Antes y después: las dos capturas superpuestas, la barra decide cuánto se ve de cada una -->
+              <div class="browser__screen" id="comparador">
                 <img class="is-active" src="images/demo-tienda-deportiva.webp" alt="" width="1200" height="700" fetchpriority="high" />
                 <img src="images/demo-tienda-joyeria.webp" alt="" width="1200" height="700" loading="lazy" />
                 <img src="images/demo-tienda-perfumeria.webp" alt="" width="1200" height="700" loading="lazy" />
                 <img src="images/demo-tienda-ropa.webp" alt="" width="1200" height="700" loading="lazy" />
                 <img src="images/demo-tienda-camping.webp" alt="" width="1200" height="700" loading="lazy" />
+                <div class="comparador__antes">
+                  <img class="is-active" src="images/demo-tienda-deportiva-antes.webp" alt="" width="1200" height="700" />
+                  <img data-src="images/demo-tienda-joyeria-antes.webp" alt="" width="1200" height="700" />
+                  <img data-src="images/demo-tienda-perfumeria-antes.webp" alt="" width="1200" height="700" />
+                  <img data-src="images/demo-tienda-ropa-antes.webp" alt="" width="1200" height="700" />
+                  <img data-src="images/demo-tienda-camping-antes.webp" alt="" width="1200" height="700" />
+                </div>
+                <div class="comparador__barra">
+                  <span class="comparador__label comparador__label--antes">Antes</span>
+                  <span class="comparador__label comparador__label--despues">Después</span>
+                  <span class="comparador__tirador"><svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+                </div>
+                <input class="comparador__rango" type="range" min="0" max="100" value="38" aria-label="Comparar el antes y el después de la tienda" />
               </div>
             </div>
 
-            <div class="phone">
+            <div class="phone" aria-hidden="true">
               <div class="phone__screen">
-                <img class="is-active" src="images/demo-tienda-deportiva-movil.webp" alt="" width="390" height="780" />
-                <img src="images/demo-tienda-joyeria-movil.webp" alt="" width="390" height="780" loading="lazy" />
-                <img src="images/demo-tienda-perfumeria-movil.webp" alt="" width="390" height="780" loading="lazy" />
-                <img src="images/demo-tienda-ropa-movil.webp" alt="" width="390" height="780" loading="lazy" />
-                <img src="images/demo-tienda-camping-movil.webp" alt="" width="390" height="780" loading="lazy" />
+                <div class="phone__page is-active" data-paradas="430,880,1470,2300,2660,3270" data-barra="89">
+                  <img src="images/demo-tienda-deportiva-movil.webp" alt="" width="390" height="4070" />
+                  <img class="phone__bar" src="images/demo-tienda-deportiva-barra.webp" alt="" width="390" height="57" />
+                </div>
+                <div class="phone__page" data-paradas="420,1040,1500,2290,2760,3300" data-barra="111">
+                  <img data-src="images/demo-tienda-joyeria-movil.webp" alt="" width="390" height="4100" />
+                  <img class="phone__bar" data-src="images/demo-tienda-joyeria-barra.webp" alt="" width="390" height="65" />
+                </div>
+                <div class="phone__page" data-paradas="500,1050,1500,1900,2430,3360" data-barra="111">
+                  <img data-src="images/demo-tienda-perfumeria-movil.webp" alt="" width="390" height="4160" />
+                  <img class="phone__bar" data-src="images/demo-tienda-perfumeria-barra.webp" alt="" width="390" height="65" />
+                </div>
+                <div class="phone__page" data-paradas="440,960,1440,2130,2480,3130" data-barra="111">
+                  <img data-src="images/demo-tienda-ropa-movil.webp" alt="" width="390" height="3930" />
+                  <img class="phone__bar" data-src="images/demo-tienda-ropa-barra.webp" alt="" width="390" height="65" />
+                </div>
+                <div class="phone__page" data-paradas="340,820,1310,1850,2500,3390" data-barra="111">
+                  <img data-src="images/demo-tienda-camping-movil.webp" alt="" width="390" height="4190" />
+                  <img class="phone__bar" data-src="images/demo-tienda-camping-barra.webp" alt="" width="390" height="65" />
+                </div>
               </div>
-            </div>
-
-            <div class="float-card float-card--chat">
-              <p class="float-card__label">
-                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/></svg>
-                <span id="showcase-msg-label">Asistente 24 hs · 23:47</span>
-              </p>
-              <p class="float-card__msg" id="showcase-msg">"¿Qué número llevo para trail?" "Medio más que el tuyo: en las bajadas el pie va para adelante."</p>
             </div>
           </div>
 
