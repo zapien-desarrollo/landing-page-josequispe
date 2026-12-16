@@ -566,7 +566,6 @@ p { margin: 0; }
   padding: clamp(72px, 11vw, 128px) var(--gutter);
   text-align: center;
 }
-.story__eyebrow { color: var(--color-sobre-oscuro-suave); justify-self: center; }
 .story__slides {
   list-style: none;
   margin: 24px 0 0;
@@ -612,7 +611,7 @@ p { margin: 0; }
   top: 0;
   height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   align-items: center;
   padding-top: 96px;
   padding-bottom: 40px;
