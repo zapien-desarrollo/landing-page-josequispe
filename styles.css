@@ -260,17 +260,30 @@ p { margin: 0; }
   max-width: var(--max-w-wide);
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  align-items: center;
+  align-items: start; /* el texto empieza a la altura de la PC */
   gap: clamp(40px, 5vw, 88px);
 }
 
+/* "que venden." es una etiqueta de precio: punta y agujero a la izquierda, apenas inclinada */
 .hero__title em {
-  /* Una sola línea subrayada en dorado: un único punto de atención en el título. */
+  display: inline-block;
+  position: relative;
+  margin-top: 0.16em;
+  padding: 0.1em 0.34em 0.16em 0.86em;
   white-space: nowrap;
   font-style: normal;
-  background: linear-gradient(transparent 70%, var(--color-dorado) 70%, var(--color-dorado) 90%, transparent 90%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background: var(--color-dorado);
+  clip-path: polygon(0.48em 0, 100% 0, 100% 100%, 0.48em 100%, 0 50%);
+  transform: rotate(-2deg);
+}
+.hero__title em::before {
+  content: '';
+  position: absolute;
+  left: 0.4em; top: 50%;
+  width: 0.2em; height: 0.2em;
+  margin-top: -0.1em;
+  border-radius: 50%;
+  background: var(--color-fondo);
 }
 .hero__title {
   font-family: var(--font-titulo);
@@ -289,7 +302,7 @@ p { margin: 0; }
 }
 .hero__lead { color: var(--color-gris); }
 .hero__lead strong { font-weight: 600; color: var(--color-tinta); }
-.platforms { margin-top: 36px; }
+.platforms { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-bottom: 40px; }
 .platforms__label,
 .payments__label {
   margin-bottom: 14px;
@@ -324,12 +337,34 @@ p { margin: 0; }
 .logos .logos__wordmark { width: auto; height: 26px; }
 /* El logo de Woo es una burbuja con el texto adentro: un poco más alto para que se lea */
 .logos .logos__woo { height: 30px; }
+/* Debajo del título de Planes: un dato secundario, chicos y en gris */
+.platforms .platforms__label { margin: 0; color: var(--color-gris); font-size: 0.68rem; font-weight: 500; }
+.platforms .logos { gap: 22px; opacity: 0.5; }
+.platforms .logos li { font-size: 0.88rem; gap: 5px; }
+.platforms .logos img { width: 17px; height: 17px; }
+.platforms .logos .logos__wordmark { width: auto; height: 17px; }
+.platforms .logos .logos__woo { height: 20px; }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 4px 28px;
 }
+/* Enlaces y no botones: en el inicio manda el título. "Quiero mi tienda" ya está en el menú */
+.hero__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-gris);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-linea-fuerte);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.hero__link--main { color: var(--color-tinta); font-weight: 600; text-decoration-color: var(--color-dorado); text-decoration-thickness: 2px; }
+.hero__link:hover { color: var(--color-tinta); text-decoration-color: var(--color-tinta); }
 
 /* Vitrina de demos */
 .hero__visual {
@@ -1198,7 +1233,6 @@ p { margin: 0; }
 @media (max-width: 640px) {
   .steps,
   .form__grid { grid-template-columns: 1fr; }
-  .hero__actions .btn { flex: 1 1 100%; }
   .showcase { padding-right: 18px; }
   .comparador__tirador { width: 38px; height: 38px; }
   .comparador__label { bottom: 6px; padding: 0 4px; font-size: 0.6rem; }
@@ -1210,12 +1244,7 @@ p { margin: 0; }
   .hero::before { right: -4%; width: 48px; height: 220px; }
 
   /* Logos de plataformas: los tres en una sola fila */
-  .platforms { margin-top: 28px; }
   .platforms .logos { flex-wrap: nowrap; gap: 18px; }
-  .platforms .logos li { font-size: 0.9rem; gap: 6px; }
-  .platforms .logos img { width: 20px; height: 20px; }
-  .platforms .logos .logos__wordmark { width: auto; height: 20px; }
-  .platforms .logos .logos__woo { height: 23px; }
 
   /* Medios de pago: título arriba y logos en dos columnas parejas */
   .payments__inner { flex-direction: column; gap: 18px; }
