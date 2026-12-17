@@ -49,6 +49,10 @@ La landing solo puede llamar a la función `registrar_lead_landing`, que valida,
 por hora y no devuelve datos: no puede leer ni cambiar la tabla. Los botones de los planes
 (`data-plan`) llevan al formulario con ese plan ya elegido.
 
+Por cada lead se manda un aviso por correo con Resend. Necesita dos variables en Vercel (Production):
+`RESEND_API_KEY` y `AVISO_EMAIL` (a quién avisar). Sin ellas, el lead se guarda igual pero no hay aviso.
+Sin dominio propio verificado, Resend solo entrega al correo con el que se creó la cuenta.
+
 ## Branding
 
 Marca Zapien: negro `#14161A`, blanco hueso `#F7F5F0` y dorado arena `#C9A24A`
