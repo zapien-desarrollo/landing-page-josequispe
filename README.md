@@ -64,7 +64,7 @@ como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
 - [x] Planes (Tienda / Tienda + Clientes / Tienda + Clientes + IA), con "Qué incluye"
   desplegable y la nota de que se puede pasar de plan pagando solo la diferencia
 - [x] Cómo trabajamos (pendiente: explicarlo mejor)
-- [x] Quién está detrás: presentación de José con su propio texto (con iniciales; falta la foto)
+- [x] Quién está detrás: presentación de José con su propio texto y su foto
 - [x] Preguntas frecuentes
 - [x] Medios de pago (Mercado Pago, Payoneer, Wise, Binance)
 - [x] Contacto (formulario que arma el mensaje de WhatsApp, con país y plan)
