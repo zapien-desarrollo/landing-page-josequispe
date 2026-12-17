@@ -18,8 +18,8 @@ Repo: https://github.com/zapien-desarrollo/landing-page-josequispe
 npx serve .
 ```
 
-Con `serve` la función `/api/precios` no existe, así que se ven los precios en dólares. Para
-probarla, `vercel dev`.
+Con `serve` las funciones de `api/` no existen: se ven los precios en dólares y el formulario ofrece WhatsApp. Para
+probarlas, `vercel dev`.
 
 ## Precios según el país
 
@@ -27,8 +27,7 @@ El HTML trae los precios en dólares. Al cargar, `main.js` pide `/api/precios`, 
 de la visita (`x-vercel-ip-country`, lo agrega Vercel) y responde solo los precios de ese país:
 
 - **Argentina:** pesos, con cuotas sin interés (hasta 3 en Tienda y Tienda + Clientes, hasta 6
-  en Tienda + Clientes + IA; la cantidad está en `data-cuotas-n` de cada plan). El mensaje de
-  WhatsApp de cada plan agrega "(precio en pesos)".
+  en Tienda + Clientes + IA; la cantidad está en `data-cuotas-n` de cada plan).
 - **Resto de los países:** dólares, sin cuotas. Los pesos nunca llegan a su navegador.
 
 No hay botón para cambiar de moneda: la decide solo el país. Para cambiar un precio, editar
@@ -39,6 +38,16 @@ No hay botón para cambiar de moneda: la decide solo el país. Para cambiar un p
 | Tienda | $450.000 ARS, pago único (mantenimiento opcional $29.000/mes) | $450 USD (mantenimiento $29/mes) |
 | Tienda + Clientes | $650.000 ARS + $45.000/mes | $650 USD + $49/mes |
 | Tienda + Clientes + IA | $1.600.000 ARS + $119.000/mes | $2.500 USD + $197/mes |
+
+## Formulario de contacto
+
+Cinco pasos, uno por pantalla. Al terminar, `main.js` manda los datos a `api/contacto.js`, que los
+guarda en la tabla `leads` del proyecto de Supabase `postulacion-automatica` con fuente `landing`,
+estado `nuevo` y prioridad `alta`. Si no se pueden guardar, se ofrece el mensaje de WhatsApp ya escrito.
+
+La landing solo puede llamar a la función `registrar_lead_landing`, que valida, limita a 30 leads
+por hora y no devuelve datos: no puede leer ni cambiar la tabla. Los botones de los planes
+(`data-plan`) llevan al formulario con ese plan ya elegido.
 
 ## Branding
 
@@ -67,7 +76,7 @@ como acento (relleno, nunca texto sobre claro: para eso `#7A5C14`). Títulos en
 - [x] Quién está detrás: presentación de José con su propio texto y su foto
 - [x] Preguntas frecuentes
 - [x] Medios de pago (Mercado Pago, Payoneer, Wise, Binance)
-- [x] Contacto (formulario que arma el mensaje de WhatsApp, con país y plan)
+- [x] Contacto (formulario de cinco pasos para coordinar una llamada; guarda el lead en Supabase)
 
 ## Sumar una demo
 

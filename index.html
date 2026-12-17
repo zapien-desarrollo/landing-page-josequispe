@@ -81,7 +81,7 @@
             Sabemos cómo compra la gente: dónde mira primero, qué le genera confianza y qué la hace volver. Con eso diseñamos tu tienda.
           </p>
           <div class="hero__actions load-in">
-            <a class="hero__link hero__link--main" href="#ejemplo">Ver ejemplos</a>
+            <a class="btn btn--dark" href="#contacto">Contactanos</a>
             <a class="hero__link" href="#planes">Planes y precios</a>
           </div>
         </div>
@@ -324,7 +324,7 @@
             <p class="plan__billing">Pago único</p>
             <p class="plan__cuotas" data-cuotas="tienda" data-cuotas-n="3" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> querés empezar a vender por internet o mejorar el diseño de tu tienda actual.</p>
-            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda." data-wa-plan="Tienda" target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--dark btn--block" href="#contacto" data-plan="Tienda">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
@@ -347,7 +347,7 @@
             <p class="plan__billing">+ <span data-precio="mes-clientes">$49</span> <span data-moneda>USD</span>/mes · Incluye mantenimiento</p>
             <p class="plan__cuotas" data-cuotas="clientes" data-cuotas-n="3" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> además querés un sistema que guarde a cada cliente que te escribe y tus cuentas de publicidad listas para llevar gente a tu tienda.</p>
-            <a class="btn btn--primary btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes." data-wa-plan="Tienda + Clientes" target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--primary btn--block" href="#contacto" data-plan="Tienda + Clientes">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
@@ -367,10 +367,10 @@
             <p class="plan__name">Tienda + Clientes + IA</p>
             <h3 class="plan__tagline">Para no perder ningún cliente</h3>
             <p class="plan__price"><span class="plan__amount" data-precio="ia">$2.500</span> <span class="plan__currency" data-moneda>USD</span></p>
-            <p class="plan__billing">+ <span data-precio="mes-ia">$197</span> <span data-moneda>USD</span>/mes · Plan de Tienda Activa + IA</p>
+            <p class="plan__billing">+ <span data-precio="mes-ia">$197</span> <span data-moneda>USD</span>/mes · IA aparte, por uso</p>
             <p class="plan__cuotas" data-cuotas="ia" data-cuotas-n="6" hidden></p>
             <p class="plan__ideal"><b>Ideal si</b> además querés que una IA responda al instante en todas tus plataformas y le haga seguimiento a cada cliente, para no perder ninguna venta.</p>
-            <a class="btn btn--dark btn--block" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20me%20interesa%20el%20plan%20Tienda%20%2B%20Clientes%20%2B%20IA." data-wa-plan="Tienda + Clientes + IA" target="_blank" rel="noopener">Quiero este plan</a>
+            <a class="btn btn--dark btn--block" href="#contacto" data-plan="Tienda + Clientes + IA">Quiero este plan</a>
             <details class="plan__details">
               <summary>Qué incluye</summary>
               <ul class="plan__list">
@@ -381,11 +381,14 @@
                 <li>Cuando el cliente está listo, lo manda a la tienda a pagar solo. Si tiene una duda complicada, te lo pasa a vos con todo el contexto</li>
                 <li>Entrenada con <b>tus</b> productos, <b>tus</b> precios y <b>tu</b> forma de hablar. Nada de respuestas genéricas</li>
               </ul>
-              <p class="plan__foot">La mensualidad incluye la herramienta, la IA, el mantenimiento y el soporte. Sin ella la IA deja de responder, porque es un servicio prendido todo el día.</p>
+              <p class="plan__foot">La mensualidad incluye el sistema de clientes, el mantenimiento y el soporte. <b>La IA se paga aparte, por uso:</b> según cuánto responda en el mes. Si cancelás la mensualidad, la IA deja de responder.</p>
             </details>
           </article>
         </div>
 
+        <p class="plans__note reveal">
+          <b>Se paga aparte:</b> el plan de la plataforma (Tiendanube o Shopify) o el hosting, si tu tienda es en WooCommerce. Lo pagás directo a esa empresa.
+        </p>
         <p class="plans__note reveal">
           Empezá por el plan que necesitás hoy: si después pasás a otro, pagás solo la diferencia. ¿No sabés cuál te conviene? <a href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20quiero%20que%20me%20ayuden%20a%20elegir%20un%20plan." target="_blank" rel="noopener">Contanos cómo vendés hoy</a> y te recomendamos uno.
         </p>
@@ -515,112 +518,110 @@
       <div class="container contact">
         <div class="contact__info reveal">
           <p class="eyebrow">Contacto</p>
-          <h2 class="section__title">Contanos cómo vendés hoy</h2>
+          <h2 class="section__title" id="contacto-title">Coordinemos una llamada</h2>
           <p class="section__lead">
-            Completá el formulario y se abre WhatsApp con tu mensaje listo para enviar.
-            Te respondemos y te recomendamos el plan que te conviene.
+            Son cinco pasos cortos. Después te llamamos para conocer tu negocio y contarte
+            qué plan te conviene. Sin costo ni compromiso.
           </p>
-
-          <ul class="contact__list">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-              <a href="tel:+5491164112313">11 6411-2313</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>
-              <a href="https://instagram.com/zapien.digital" target="_blank" rel="noopener">@zapien.digital</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15.5 8H14a2 2 0 0 0-2 2v11M9.5 13h5"/></svg>
-              <a href="https://www.facebook.com/profile.php?id=61596983885871" target="_blank" rel="noopener">Zapien en Facebook</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.8"/></svg>
-              <a href="https://www.tiktok.com/@zapien.digital" target="_blank" rel="noopener">Zapien en TikTok</a>
-            </li>
-          </ul>
         </div>
 
-        <form class="form reveal" id="contact-form" novalidate>
-          <div class="form__row">
-            <label for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required />
+        <!-- Un paso por vez (main.js). Para sumar una pregunta, agregar otro fieldset .paso y su línea en el mensaje -->
+        <div class="contact__form reveal">
+        <form class="form" id="contact-form" aria-labelledby="contacto-title" novalidate>
+          <div class="form__progreso">
+            <p id="form-paso" aria-live="polite">Paso 1 de 5</p>
+            <progress max="5" value="1" aria-labelledby="form-paso"></progress>
           </div>
-          <div class="form__row">
-            <label for="f-negocio">Nombre de tu negocio <span>(opcional)</span></label>
-            <input id="f-negocio" name="negocio" type="text" autocomplete="organization" />
-          </div>
-          <div class="form__grid">
+          <fieldset class="paso">
+            <legend class="paso__title" tabindex="-1">¿Cómo te llamás y cuál es tu correo?</legend>
             <div class="form__row">
-              <label for="f-pais">País</label>
-              <select id="f-pais" name="pais">
-                <option value="">Elegí tu país</option>
-                <option>Argentina</option>
-                <option>Bolivia</option>
-                <option>Chile</option>
-                <option>Colombia</option>
-                <option>Costa Rica</option>
-                <option>Ecuador</option>
-                <option>El Salvador</option>
-                <option>Guatemala</option>
-                <option>Honduras</option>
-                <option>México</option>
-                <option>Nicaragua</option>
-                <option>Panamá</option>
-                <option>Paraguay</option>
-                <option>Perú</option>
-                <option>Puerto Rico</option>
-                <option>República Dominicana</option>
-                <option>Uruguay</option>
-                <option>Venezuela</option>
-                <option>Otro</option>
-              </select>
+              <label for="f-nombre">Nombre y apellido</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" enterkeyhint="next" required data-error="Escribí tu nombre y apellido." />
             </div>
             <div class="form__row">
-              <label for="f-rubro">¿Qué vendés?</label>
-              <select id="f-rubro" name="rubro">
-                <option value="">Elegí una opción</option>
-                <option>Ropa / indumentaria</option>
-                <option>Joyería / accesorios</option>
-                <option>Cosmética / cuidado de la piel</option>
-                <option>Hogar / deco / velas</option>
-                <option>Calzado</option>
-                <option>Muebles</option>
-                <option>Suplementos</option>
-                <option>Comida</option>
-                <option>Otro</option>
-              </select>
+              <label for="f-correo">Correo</label>
+              <input id="f-correo" name="correo" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required data-error="Escribí un correo válido, como nombre@correo.com." />
             </div>
-          </div>
-          <div class="form__grid">
+            <p class="form__error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="paso">
+            <legend class="paso__title" tabindex="-1">¿A qué número te llamamos?</legend>
             <div class="form__row">
-              <label for="f-situacion">¿Cómo vendés hoy?</label>
-              <select id="f-situacion" name="situacion">
-                <option value="">Elegí una opción</option>
-                <option>Por Instagram / WhatsApp, sin tienda</option>
-                <option>Tengo tienda online pero no vende</option>
-                <option>Tengo local y vendo por DM</option>
-                <option>Todavía no vendo</option>
-              </select>
+              <label for="f-telefono">Teléfono</label>
+              <p class="form__hint" id="f-telefono-hint">Elegí tu país y escribí el número con código de área.</p>
+              <div class="form__tel">
+                <select name="codigo" aria-label="Código de país">
+                  <option value="+54" selected aria-label="Argentina +54">🇦🇷 +54</option>
+                  <option value="+591" aria-label="Bolivia +591">🇧🇴 +591</option>
+                  <option value="+55" aria-label="Brasil +55">🇧🇷 +55</option>
+                  <option value="+56" aria-label="Chile +56">🇨🇱 +56</option>
+                  <option value="+57" aria-label="Colombia +57">🇨🇴 +57</option>
+                  <option value="+506" aria-label="Costa Rica +506">🇨🇷 +506</option>
+                  <option value="+593" aria-label="Ecuador +593">🇪🇨 +593</option>
+                  <option value="+503" aria-label="El Salvador +503">🇸🇻 +503</option>
+                  <option value="+34" aria-label="España +34">🇪🇸 +34</option>
+                  <option value="+1" aria-label="Estados Unidos +1">🇺🇸 +1</option>
+                  <option value="+502" aria-label="Guatemala +502">🇬🇹 +502</option>
+                  <option value="+504" aria-label="Honduras +504">🇭🇳 +504</option>
+                  <option value="+52" aria-label="México +52">🇲🇽 +52</option>
+                  <option value="+505" aria-label="Nicaragua +505">🇳🇮 +505</option>
+                  <option value="+507" aria-label="Panamá +507">🇵🇦 +507</option>
+                  <option value="+595" aria-label="Paraguay +595">🇵🇾 +595</option>
+                  <option value="+51" aria-label="Perú +51">🇵🇪 +51</option>
+                  <option value="+1" aria-label="Puerto Rico +1">🇵🇷 +1</option>
+                  <option value="+1" aria-label="Rep. Dominicana +1">🇩🇴 +1</option>
+                  <option value="+598" aria-label="Uruguay +598">🇺🇾 +598</option>
+                  <option value="+58" aria-label="Venezuela +58">🇻🇪 +58</option>
+                </select>
+                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel-national" enterkeyhint="next" required pattern="\+(?:[^0-9]*[0-9]){8,15}[^0-9]*|(?:[^0-9+]*[0-9]){7,12}[^0-9]*" aria-describedby="f-telefono-hint" data-error="Escribí tu teléfono completo, con código de área." />
+              </div>
             </div>
-            <div class="form__row">
-              <label for="f-servicio">Plan que te interesa</label>
-              <select id="f-servicio" name="servicio">
-                <option value="">Elegí una opción</option>
-                <option>Tienda</option>
-                <option>Tienda + Clientes</option>
-                <option>Tienda + Clientes + IA</option>
-                <option>No sé todavía</option>
-              </select>
+            <p class="form__error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="paso">
+            <legend class="paso__title" tabindex="-1">¿Qué vendés?</legend>
+            <div class="opciones opciones--cortas">
+              <label class="opcion"><input type="radio" name="rubro" value="Ropa / indumentaria" required /><span>Ropa / indumentaria</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Joyería / accesorios" required /><span>Joyería / accesorios</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Cosmética / cuidado de la piel" required /><span>Cosmética / cuidado de la piel</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Hogar / deco / velas" required /><span>Hogar / deco / velas</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Calzado" required /><span>Calzado</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Muebles" required /><span>Muebles</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Suplementos" required /><span>Suplementos</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Comida" required /><span>Comida</span></label>
+              <label class="opcion"><input type="radio" name="rubro" value="Otro" required /><span>Otro</span></label>
             </div>
+            <p class="form__error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="paso">
+            <legend class="paso__title" tabindex="-1">¿Cómo vendés hoy?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="situacion" value="Por Instagram / WhatsApp, sin tienda" required /><span>Por Instagram / WhatsApp, sin tienda</span></label>
+              <label class="opcion"><input type="radio" name="situacion" value="Tengo tienda online pero no vende" required /><span>Tengo tienda online pero no vende</span></label>
+              <label class="opcion"><input type="radio" name="situacion" value="Tengo local y vendo por DM" required /><span>Tengo local y vendo por DM</span></label>
+              <label class="opcion"><input type="radio" name="situacion" value="Todavía no vendo" required /><span>Todavía no vendo</span></label>
+            </div>
+            <p class="form__error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="paso">
+            <legend class="paso__title" tabindex="-1">¿Qué plan te interesa?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="plan" value="Tienda" required /><span>Tienda</span></label>
+              <label class="opcion"><input type="radio" name="plan" value="Tienda + Clientes" required /><span>Tienda + Clientes</span></label>
+              <label class="opcion"><input type="radio" name="plan" value="Tienda + Clientes + IA" required /><span>Tienda + Clientes + IA</span></label>
+              <label class="opcion"><input type="radio" name="plan" value="No sé todavía" required /><span>No sé todavía</span></label>
+            </div>
+            <p class="form__error" role="alert" hidden></p>
+          </fieldset>
+          <input class="form__trampa" type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__nav">
+            <button class="btn btn--ghost" type="button" id="form-atras" hidden>Atrás</button>
+            <button class="btn btn--primary" type="submit" id="form-seguir">Siguiente</button>
           </div>
-          <div class="form__row">
-            <label for="f-mensaje">¿Qué te gustaría resolver? <span>(opcional)</span></label>
-            <textarea id="f-mensaje" name="mensaje" rows="4"></textarea>
-          </div>
-          <p class="form__error" id="form-error" role="alert" hidden>Escribí tu nombre para continuar.</p>
-          <button class="btn btn--primary btn--block" type="submit">Enviar por WhatsApp</button>
+          <p class="form__nota">Usamos tus datos solo para contactarte.</p>
         </form>
+        <div class="form" id="form-listo" role="status" tabindex="-1" hidden></div>
+        </div>
       </div>
     </section>
   </main>
@@ -639,8 +640,26 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+      <ul class="site-footer__contact">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          <a href="tel:+5491164112313">11 6411-2313</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>
+          <a href="https://instagram.com/zapien.digital" target="_blank" rel="noopener">@zapien.digital</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15.5 8H14a2 2 0 0 0-2 2v11M9.5 13h5"/></svg>
+          <a href="https://www.facebook.com/profile.php?id=61596983885871" target="_blank" rel="noopener">Zapien en Facebook</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.8"/></svg>
+          <a href="https://www.tiktok.com/@zapien.digital" target="_blank" rel="noopener">Zapien en TikTok</a>
+        </li>
+      </ul>
     </div>
-    <p class="container site-footer__copy">© <span id="year"></span> Zapien · <a href="https://instagram.com/zapien.digital" target="_blank" rel="noopener">@zapien.digital</a></p>
+    <p class="container site-footer__copy">© <span id="year"></span> Zapien</p>
   </footer>
 
   <a class="wa-float" href="https://wa.me/5491164112313?text=Hola%20Zapien%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20hacerles%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">

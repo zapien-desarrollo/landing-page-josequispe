@@ -114,41 +114,114 @@
     update();
   }
 
-  /* ---------- Formulario → mensaje de WhatsApp ---------- */
+  /* ---------- Formulario de a un paso → /api/contacto (si falla, mensaje de WhatsApp) ---------- */
   const form = document.getElementById('contact-form');
   if (form) {
-    const error = document.getElementById('form-error');
-    const nombre = form.elements.nombre;
+    const pasos = [...form.querySelectorAll('.paso')];
+    const atras = document.getElementById('form-atras');
+    const seguir = document.getElementById('form-seguir');
+    const contador = document.getElementById('form-paso');
+    const barra = form.querySelector('progress');
+    const listo = document.getElementById('form-listo');
+    let paso = 0;
 
-    nombre.addEventListener('input', () => {
-      nombre.removeAttribute('aria-invalid');
-      error.hidden = true;
+    const ver = (i, enfocar = true) => {
+      paso = i;
+      pasos.forEach((p, j) => { p.hidden = j !== i; });
+      atras.hidden = i === 0;
+      seguir.textContent = i === pasos.length - 1 ? 'Coordinar llamada' : 'Siguiente';
+      contador.textContent = `Paso ${i + 1} de ${pasos.length}`;
+      barra.max = pasos.length;
+      barra.value = i + 1;
+      if (enfocar) (pasos[i].querySelector('.form__row input') || pasos[i].querySelector('legend')).focus();
+    };
+
+    const aviso = (p) => p.querySelector('.form__error');
+    const limpiar = (p) => {
+      aviso(p).hidden = true;
+      p.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
+    };
+    const vacio = (c) => c.type !== 'radio' && !c.value.trim();
+    const revisar = (p) => {
+      limpiar(p);
+      const mal = [...p.querySelectorAll('input')].find((c) => !c.validity.valid || vacio(c));
+      if (!mal) return true;
+      aviso(p).textContent = mal.dataset.error || 'Elegí una opción para seguir.';
+      aviso(p).hidden = false;
+      if (mal.type !== 'radio') mal.setAttribute('aria-invalid', 'true');
+      mal.focus();
+      return false;
+    };
+
+    form.addEventListener('input', (e) => limpiar(e.target.closest('.paso')));
+    atras.addEventListener('click', () => ver(paso - 1));
+    // Los botones de los planes traen al formulario con ese plan ya elegido
+    document.querySelectorAll('[data-plan]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const opcion = [...form.elements.plan].find((o) => o.value === boton.dataset.plan);
+        if (opcion) opcion.checked = true;
+      });
     });
 
-    form.addEventListener('submit', (e) => {
+    const enlaceWhatsapp = (data) => Object.assign(document.createElement('a'), {
+      className: 'btn btn--dark',
+      target: '_blank',
+      rel: 'noopener',
+      textContent: 'Escribinos por WhatsApp',
+      href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent([
+        `Hola Zapien, soy ${data.nombre}. Quiero coordinar una llamada.`,
+        `Teléfono: ${data.telefono}`,
+        `Correo: ${data.correo}`,
+        `Vendo: ${data.rubro}`,
+        `Cómo vendo hoy: ${data.situacion}`,
+        `Plan que me interesa: ${data.plan}`,
+      ].join('\n'))}`,
+    });
+
+    const terminar = (guardado, data) => {
+      const titulo = Object.assign(document.createElement('h3'), {
+        className: 'paso__title',
+        textContent: guardado ? '¡Listo! Ya tenemos tus datos' : 'Falta un paso: mandanos tus datos',
+      });
+      const texto = Object.assign(document.createElement('p'), {
+        textContent: guardado
+          ? `Te vamos a llamar al ${data.telefono} para conocer tu negocio. Si preferís, también podés escribirnos.`
+          : 'No pudimos guardarlos desde acá. Tocá el botón y envianos el mensaje, que ya está escrito.',
+      });
+      listo.replaceChildren(titulo, texto, enlaceWhatsapp(data));
+      form.hidden = true;
+      listo.hidden = false;
+      listo.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(
-        [...new FormData(form)].map(([k, v]) => [k, String(v).trim()])
-      );
+      if (seguir.disabled || !revisar(pasos[paso])) return;
+      if (paso < pasos.length - 1) { ver(paso + 1); return; }
 
-      if (!data.nombre) {
-        nombre.setAttribute('aria-invalid', 'true');
-        error.hidden = false;
-        nombre.focus();
-        return;
-      }
-
-      const lineas = [`Hola Zapien, soy ${data.nombre}${data.negocio ? ` de ${data.negocio}` : ''}.`];
-      if (data.pais) lineas.push(`País: ${data.pais}.`);
-      if (data.rubro) lineas.push(`Vendo: ${data.rubro}.`);
-      if (data.situacion) lineas.push(`Cómo vendo hoy: ${data.situacion}.`);
-      if (data.servicio) lineas.push(`Plan que me interesa: ${data.servicio}.`);
-      if (data.mensaje) lineas.push('', data.mensaje);
-
-      trackContact();
-      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`;
-      window.open(url, '_blank', 'noopener');
+      const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+      // Si el número ya vino con + (autocompletado o pegado), trae su propio código de país
+      if (!data.telefono.startsWith('+')) data.telefono = `${data.codigo} ${data.telefono}`;
+      seguir.disabled = true;
+      atras.disabled = true;
+      seguir.textContent = 'Enviando…';
+      let guardado = false;
+      try {
+        const respuesta = await fetch('/api/contacto', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(10000),
+        });
+        guardado = respuesta.ok;
+      } catch { /* sin conexión: queda el mensaje de WhatsApp */ }
+      if (guardado) trackContact();
+      terminar(guardado, data);
     });
+    ver(0, false);
+
+    const flotante = document.querySelector('.wa-float');
+    new IntersectionObserver(([e]) => flotante.classList.toggle('is-oculto', e.isIntersecting)).observe(form.parentElement);
   }
 
   /* ---------- Vitrina de demos del hero ---------- */
@@ -553,9 +626,6 @@
         const n = Number(el.dataset.cuotasN);
         el.textContent = `Hasta ${n} cuotas sin interés de ${monto(precios[el.dataset.cuotas] / n)}`;
         el.hidden = false;
-      });
-      document.querySelectorAll('[data-wa-plan]').forEach((a) => {
-        a.href = 'https://wa.me/5491164112313?text=' + encodeURIComponent(`Hola Zapien, me interesa el plan ${a.dataset.waPlan} (precio en pesos).`);
       });
       document.querySelector('.plans').classList.add('is-ars');
     }).catch(() => {});
