@@ -1125,8 +1125,7 @@ p { margin: 0; }
   border-radius: var(--radius);
 }
 .founder .eyebrow { margin-bottom: 8px; }
-.founder__name { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
-.founder__role { margin-bottom: 14px; font-weight: 600; color: var(--color-dorado-texto); }
+.founder__name { font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; }
 .founder__text { max-width: 52ch; color: var(--color-gris); }
 .founder__text p + p { margin-top: 10px; }
 .founder__link {
@@ -1263,7 +1262,20 @@ p { margin: 0; }
 }
 
 @media (max-width: 640px) {
-  .steps,
+  /* Pasos: una columna, número a la izquierda y una línea que los une */
+  .steps { grid-template-columns: 1fr; row-gap: 0; }
+  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 18px; padding-bottom: 28px; }
+  .step:last-child { padding-bottom: 0; }
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 40px; bottom: 0; left: 20px;
+    width: 1px;
+    background: var(--color-linea);
+  }
+  .step__num { grid-row: 1 / span 2; width: 40px; height: 40px; margin-bottom: 0; font-size: 1rem; }
+  .step h3 { margin: 7px 0 4px; }
+  .step p { font-size: 0.95rem; }
   .showcase { padding-right: 18px; }
   .comparador__tirador { width: 38px; height: 38px; }
   .comparador__label { bottom: 6px; padding: 0 4px; font-size: 0.6rem; }
